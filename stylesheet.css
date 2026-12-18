@@ -1,0 +1,379 @@
+/* ============================================================================
+ * GSConnect Call Overlay — GNOME Shell Stylesheet (St / Clutter CSS)
+ * High-contrast dark theme, RTL/LTR friendly.
+ * ========================================================================== */
+
+/* --- Overlay Backdrop & Card ---------------------------------------------- */
+
+.gco-backdrop {
+    background-color: rgba(10, 6, 8, 0.78);
+}
+
+.gco-card {
+    background-color: #18090c;
+    color: #f8f5f6;
+}
+
+.gco-card-fullscreen {
+    border-radius: 0;
+    border: none;
+}
+
+.gco-card-windowed {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 118, 134, 0.36);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.gco-card-scrim {
+    padding: 24px 32px;
+    spacing: 20px;
+}
+
+.gco-card-scrim-fullscreen {
+    border-radius: 0;
+}
+
+.gco-card-scrim-windowed {
+    border-radius: 19px;
+}
+
+/* --- Header Bar ----------------------------------------------------------- */
+
+.gco-header {
+    spacing: 12px;
+}
+
+.gco-audio-pill {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 6px 14px;
+    spacing: 8px;
+}
+
+.gco-audio-pill-icon {
+    icon-size: 16px;
+    color: #ffd0d6;
+}
+
+.gco-audio-pill-label {
+    font-size: 13px;
+    color: #e6d6d9;
+}
+
+.gco-audio-pill-light {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.16);
+}
+
+.gco-audio-pill-light-text {
+    color: #1f1f1f;
+}
+
+.gco-header-controls {
+    spacing: 10px;
+}
+
+/* --- Center Call Details -------------------------------------------------- */
+
+.gco-details {
+    spacing: 16px;
+    padding: 16px 24px;
+}
+
+.gco-call-badge {
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    background-color: rgba(255, 82, 102, 0.18);
+    border: 2px solid rgba(255, 102, 120, 0.65);
+}
+
+.gco-call-badge-ended {
+    background-color: rgba(160, 160, 170, 0.14);
+    border-color: rgba(180, 180, 190, 0.45);
+}
+
+.gco-call-badge-icon {
+    icon-size: 40px;
+    color: #ff6b7c;
+}
+
+.gco-device-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ff6b7c;
+}
+
+.gco-multi-call-pill {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffe082;
+    background-color: rgba(255, 193, 7, 0.16);
+    border: 1px solid rgba(255, 193, 7, 0.45);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+
+.gco-caller-name {
+    font-size: 46px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.gco-caller-details {
+    font-size: 20px;
+    color: #d7cfd1;
+}
+
+.gco-ring-timer {
+    font-size: 15px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 5px 16px;
+}
+
+.gco-ring-timer-light {
+    color: #141414;
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+/* --- Action Buttons ------------------------------------------------------- */
+
+.gco-actions {
+    spacing: 16px;
+    padding-top: 8px;
+}
+
+.gco-button-content {
+    spacing: 8px;
+}
+
+.gco-button-icon {
+    icon-size: 18px;
+}
+
+.gco-btn {
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 13px 22px;
+    border: 2px solid transparent;
+    transition-duration: 120ms;
+}
+
+.gco-btn:focus {
+    border-color: #ffffff;
+}
+
+.gco-btn:insensitive {
+    opacity: 0.45;
+}
+
+.gco-btn-subtle {
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f4eff0;
+}
+
+.gco-btn-subtle:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.gco-btn-subtle-light {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.18);
+    color: #1a1a1a;
+}
+
+.gco-btn-subtle-light:hover {
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.gco-btn-close {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.gco-btn-close:hover {
+    background-color: #388e3c;
+}
+
+.gco-btn-ring-mute {
+    background-color: #e65100;
+    color: #ffffff;
+}
+
+.gco-btn-ring-mute:hover {
+    background-color: #f57c00;
+}
+
+.gco-btn-ring-muted {
+    background-color: #455a64;
+    color: #ffffff;
+}
+
+.gco-btn-ring-muted:hover {
+    background-color: #546e7a;
+}
+
+.gco-btn-mute-phone {
+    background-color: #c62828;
+    color: #ffffff;
+}
+
+.gco-btn-mute-phone:hover {
+    background-color: #d32f2f;
+}
+
+.gco-shortcut-hint {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    padding-top: 4px;
+}
+
+/* --- Top Bar Tray Indicator ----------------------------------------------- */
+
+.gco-tray-icon-paused {
+    opacity: 0.45;
+}
+
+.gco-tray-icon-ringing {
+    color: #ff6b7c;
+}
+
+.gco-tray-icon-warning {
+    color: #f5c211;
+}
+
+.gco-tray-restore-item {
+    font-weight: 700;
+    color: #ff8a97;
+}
+
+.gco-tray-stop-item {
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+.gco-tray-warning-item {
+    color: #f5c211;
+    font-size: 12px;
+}
+
+.gco-tray-volume-box {
+    spacing: 6px;
+    min-width: 240px;
+}
+
+.gco-tray-volume-title {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gco-tray-volume-value {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gco-tray-volume-boost {
+    color: #ff7b54;
+}
+
+.gco-tray-slider-row {
+    spacing: 8px;
+}
+
+/* --- Floating Custom Alert Banner (non-blocking) -------------------------- */
+
+.gco-banner-card {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 118, 134, 0.45);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.gco-banner-scrim {
+    border-radius: 15px;
+    padding: 14px 18px;
+    spacing: 14px;
+}
+
+.gco-banner-icon-bin {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 102, 120, 0.65);
+}
+
+.gco-banner-icon {
+    icon-size: 26px;
+}
+
+.gco-banner-text {
+    spacing: 3px;
+}
+
+.gco-banner-meta {
+    spacing: 8px;
+}
+
+.gco-banner-rule {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gco-banner-timer {
+    font-size: 11px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.gco-banner-title {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.gco-banner-body {
+    font-size: 13px;
+}
+
+.gco-banner-actions {
+    spacing: 6px;
+}
+
+.gco-banner-btn {
+    padding: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.gco-banner-btn:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.gco-banner-btn-danger {
+    padding: 8px;
+    border-radius: 999px;
+    background-color: #c62828;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.gco-banner-btn-danger:hover {
+    background-color: #d32f2f;
+}

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="gsconnect-call-overlay">
+  <schema id="org.gnome.shell.extensions.gsconnect-call-overlay"
+          path="/org/gnome/shell/extensions/gsconnect-call-overlay/">
+
+    <key name="monitoring-enabled" type="b">
+      <default>true</default>
+      <summary>Monitor incoming calls</summary>
+      <description>Master switch. When disabled the extension stays loaded (tray visible) but ignores all calls. The value persists across logins.</description>
+    </key>
+
+    <key name="ring-mode" type="s">
+      <choices>
+        <choice value="alternate"/>
+        <choice value="speaker_only"/>
+        <choice value="wired_only"/>
+        <choice value="external_only"/>
+        <choice value="external_and_speaker"/>
+        <choice value="silent"/>
+      </choices>
+      <default>"alternate"</default>
+      <summary>Ring mode</summary>
+      <description>Which outputs ring: alternate (laptop speaker and 3.5mm, plus Bluetooth/USB when connected), speaker_only, wired_only, external_only, external_and_speaker or silent.</description>
+    </key>
+
+    <key name="speaker-ring-volume" type="i">
+      <range min="0" max="200"/>
+      <default>25</default>
+      <summary>Laptop speaker ring volume (%)</summary>
+      <description>Ring volume for the laptop speaker. Values above 100 are only honoured when allow-volume-boost is enabled.</description>
+    </key>
+
+    <key name="allow-volume-boost" type="b">
+      <default>false</default>
+      <summary>Allow speaker volume boost up to 200%</summary>
+      <description>Opt-in. Volumes above 100% can distort and may damage small speakers. Never applies to headphones or external devices.</description>
+    </key>
+
+    <key name="external-ring-volume" type="i">
+      <range min="0" max="100"/>
+      <default>50</default>
+      <summary>Headphones / external device ring volume (%)</summary>
+      <description>Ring volume for 3.5mm, Bluetooth, USB and Type-C outputs. Always capped at 100%.</description>
+    </key>
+
+    <key name="override-mute" type="b">
+      <default>true</default>
+      <summary>Override mute and restore original state</summary>
+      <description>Temporarily unmute and set the ring volume, then restore the original volume, mute state and active port.</description>
+    </key>
+
+    <key name="fallback-to-speaker" type="b">
+      <default>true</default>
+      <summary>Fall back to laptop speakers</summary>
+      <description>Use the laptop speakers when the wired or external device selected by the ring mode is not connected.</description>
+    </key>
+
+    <key name="preferred-external-sink" type="s">
+      <default>"auto"</default>
+      <summary>Preferred external sink</summary>
+      <description>PipeWire/PulseAudio sink name to use as the external device, or "auto".</description>
+    </key>
+
+    <key name="ringtone-file" type="s">
+      <default>""</default>
+      <summary>Custom ringtone file</summary>
+      <description>Absolute path of a custom ringtone. Empty means the system "phone-incoming-call" sound.</description>
+    </key>
+
+    <key name="ring-pause-ms" type="i">
+      <range min="200" max="5000"/>
+      <default>800</default>
+      <summary>Pause between rings (ms)</summary>
+      <description>Silence between two repetitions of the ringtone.</description>
+    </key>
+
+    <key name="call-display-style" type="s">
+      <choices>
+        <choice value="overlay"/>
+        <choice value="banner"/>
+      </choices>
+      <default>"overlay"</default>
+      <summary>Incoming call display style</summary>
+      <description>Display incoming phone calls as a centered Overlay window (overlay) or as a pinned Floating Top Banner that stays visible until closed (banner).</description>
+    </key>
+
+    <key name="start-fullscreen" type="b">
+      <default>false</default>
+      <summary>Open the overlay full-screen</summary>
+      <description>When disabled (default), the overlay opens as a centered non-blocking window so the desktop and top bar remain accessible.</description>
+    </key>
+
+    <key name="monitor-mode" type="s">
+      <choices>
+        <choice value="active"/>
+        <choice value="primary"/>
+        <choice value="all"/>
+      </choices>
+      <default>"active"</default>
+      <summary>Display monitor mode</summary>
+      <description>Which monitor displays the call overlay: active (cursor monitor), primary, or all connected monitors.</description>
+    </key>
+
+    <key name="auto-close-on-remove" type="b">
+      <default>true</default>
+      <summary>Close the overlay when the call ends</summary>
+      <description>Close the overlay automatically when GSConnect withdraws the ringing notification (answered, rejected, missed). Audio always stops.</description>
+    </key>
+
+    <key name="show-mute-phone-button" type="b">
+      <default>true</default>
+      <summary>Show "Mute phone + laptop"</summary>
+      <description>Shows the button when the notification offers the muteCall action.</description>
+    </key>
+
+    <key name="fdo-fallback-enabled" type="b">
+      <default>true</default>
+      <summary>Detect calls from org.freedesktop.Notifications</summary>
+      <description>Fallback keyword detection for GSConnect notifications that do not use the GTK notification protocol.</description>
+    </key>
+
+    <key name="debug-logging" type="b">
+      <default>false</default>
+      <summary>Verbose logging</summary>
+      <description>Write debug messages to the journal.</description>
+    </key>
+
+    <key name="overlay-bg-color" type="s">
+      <default>"#18090c"</default>
+      <summary>Overlay background color</summary>
+      <description>Hex color (#RRGGBB) used as the call overlay surface color.</description>
+    </key>
+
+    <key name="overlay-accent-color" type="s">
+      <default>"#ff6b7c"</default>
+      <summary>Overlay accent color</summary>
+      <description>Hex color (#RRGGBB) used for the incoming call badge, title and card border.</description>
+    </key>
+
+    <key name="overlay-bg-image" type="s">
+      <default>""</default>
+      <summary>Custom overlay background image</summary>
+      <description>Optional absolute path to an image displayed behind the call overlay.</description>
+    </key>
+
+    <key name="overlay-bg-dim-opacity" type="i">
+      <range min="0" max="95"/>
+      <default>55</default>
+      <summary>Background image dimming (%)</summary>
+      <description>Dark scrim opacity layered over a custom background image to keep caller details legible.</description>
+    </key>
+
+    <key name="overlay-bg-size" type="s">
+      <choices>
+        <choice value="cover"/>
+        <choice value="contain"/>
+      </choices>
+      <default>"cover"</default>
+      <summary>Background image scaling</summary>
+      <description>How a custom background image is fitted to the overlay (cover or contain).</description>
+    </key>
+
+    <key name="preview-request-id" type="s">
+      <default>""</default>
+      <summary>Internal: live overlay preview trigger</summary>
+      <description>Internal nonce written by Preferences to request a live silent preview overlay. Do not edit.</description>
+    </key>
+
+    <key name="phone-rules-enabled" type="b">
+      <default>true</default>
+      <summary>Enable custom alert rules for Phone apps (GSConnect)</summary>
+      <description>Match mirrored Android app notifications (e.g. WhatsApp, MacroDroid, SMS) against user-defined custom alert rules.</description>
+    </key>
+
+    <key name="custom-alert-rules" type="s">
+      <default>"[]"</default>
+      <summary>Custom phone app alert rules (JSON)</summary>
+      <description>JSON list of user-defined notification alert rules for Android apps mirrored via GSConnect.</description>
+    </key>
+
+    <key name="recent-notifications-cache" type="s">
+      <default>"[]"</default>
+      <summary>Internal: recent notifications cache</summary>
+      <description>Recent notification metadata kept for the Preferences "Pick from Recent" helper. Do not edit.</description>
+    </key>
+
+    <key name="rule-test-request" type="s">
+      <default>""</default>
+      <summary>Internal: custom rule test trigger</summary>
+      <description>Internal nonce written by Preferences to live-test a specific custom alert rule. Do not edit.</description>
+    </key>
+
+    <key name="pending-audio-restore" type="s">
+      <default>""</default>
+      <summary>Internal: audio state to restore</summary>
+      <description>Internal crash-recovery snapshot of the audio state modified while ringing. Do not edit.</description>
+    </key>
+  </schema>
+</schemalist>
