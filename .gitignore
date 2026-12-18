@@ -32,8 +32,8 @@ build/
 *.tmp
 *.bak
 *.orig
-core
-core.*
+/core
+/core.[0-9]*
 
 # Editor, IDE & AI assistant local state
 .vscode/
