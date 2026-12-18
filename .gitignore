@@ -35,7 +35,9 @@ build/
 /core
 /core.[0-9]*
 
-# Editor, IDE & AI assistant local state
+# Local workspace notes, editors & IDE state
+MEMORY.md
+PLAN.md
 .vscode/
 .idea/
 .cursor/
