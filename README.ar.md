@@ -1,4 +1,4 @@
-# GSConnect Call Overlay
+# GSConnect Call Alerts
 
 إضافة أصلية لـ **GNOME Shell (إصدار 45 حتى 50)** مكتوبة بالكامل بـ **GJS (ESModules)**، تعرض **نافذة مكالمة واردة** أو **بانر علوي ثابت (Pinned Floating Banner)** فوق كل النوافذ (حتى على **Wayland**) عند وصول مكالمة هاتفية من أي هاتف Android متصل عبر **GSConnect**، مع **أيقونة في الشريط العلوي (Top Bar Tray)**، و**توجيه ذكي وآمن لصوت الرنين**، و**قواعد تنبيه مخصصة لتطبيقات الهاتف** (مثل MacroDroid وWhatsApp وSMS).
 

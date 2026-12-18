@@ -1,10 +1,10 @@
 {
   "uuid": "gsconnect-call-overlay@mostafa-tarek-00.github.io",
-  "name": "GSConnect Call Overlay",
+  "name": "GSConnect Call Alerts",
   "description": "Displays a Wayland-native, non-blocking incoming-call Overlay Window or Pinned Floating Banner above all apps when any Android phone connected through GSConnect rings. Includes safe dynamic PipeWire/PulseAudio laptop ringtone routing (laptop speakers, 3.5mm, Bluetooth, USB) with full audio restoration, multi-monitor support, customizable themes/wallpapers, and custom alert rules for Android apps (MacroDroid, WhatsApp, SMS).\n\nRequires the GSConnect extension and pactl + pw-play (or paplay).",
   "shell-version": ["45", "46", "47", "48", "49", "50"],
   "settings-schema": "org.gnome.shell.extensions.gsconnect-call-overlay",
   "gettext-domain": "gsconnect-call-overlay",
-  "version-name": "1.0.0",
+  "version-name": "1.0.1",
   "url": "https://github.com/Mostafa-Tarek-00/gsconnect-call-alerts"
 }

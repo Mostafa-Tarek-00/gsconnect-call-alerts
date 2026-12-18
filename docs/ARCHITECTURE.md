@@ -1,4 +1,4 @@
-# Architecture — GSConnect Call Overlay
+# Architecture — GSConnect Call Alerts
 
 ## 1. Layered Module Structure
 

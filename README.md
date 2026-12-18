@@ -1,4 +1,4 @@
-# GSConnect Call Overlay
+# GSConnect Call Alerts
 
 A native **GNOME Shell 45–50** extension written in modern **GJS (ESModules)** that displays a prominent, Wayland-native incoming-call **Overlay Window** or **Pinned Floating Banner** above all applications whenever any Android phone connected via **GSConnect** rings — complete with a top-bar quick-control tray, safe dynamic PipeWire / PulseAudio ringtone routing, customizable themes/wallpapers, and custom alert rules for Android apps (MacroDroid, WhatsApp, SMS, and more).
 
@@ -21,7 +21,7 @@ A native **GNOME Shell 45–50** extension written in modern **GJS (ESModules)**
 
 ## Why This Extension?
 
-On GNOME / Wayland, incoming phone calls from GSConnect only show a brief system notification that is easy to miss if you are wearing headphones, watching a fullscreen video, coding, or away from your phone. **GSConnect Call Overlay** solves this natively inside GNOME Shell — with zero Python scripts, zero `dbus-monitor`, zero systemd user services, and zero hardcoded device names.
+On GNOME / Wayland, incoming phone calls from GSConnect only show a brief system notification that is easy to miss if you are wearing headphones, watching a fullscreen video, coding, or away from your phone. **GSConnect Call Alerts** solves this natively inside GNOME Shell — with zero Python scripts, zero `dbus-monitor`, zero systemd user services, and zero hardcoded device names.
 
 ---
 
@@ -143,7 +143,7 @@ make pack
 
 Monitor live GNOME Shell logs during development:
 ```bash
-journalctl --user -f -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Overlay|gsconnect-call-overlay"
+journalctl --user -f -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Alerts|gsconnect-call-overlay"
 ```
 
 ---
