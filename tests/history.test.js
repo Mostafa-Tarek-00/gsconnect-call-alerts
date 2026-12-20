@@ -68,8 +68,10 @@ function createMemoryStore() {
             return entries;
         },
         async enforceRetention(retention) {
-            entries = applyHistoryRetention(entries, retention);
-            return entries;
+            const trimmed = applyHistoryRetention(entries, retention);
+            const changed = trimmed.length !== entries.length;
+            entries = trimmed;
+            return {entries, changed};
         },
         async clear() {
             entries = [];
@@ -318,6 +320,9 @@ test('CallHistoryStore persists, removes, trims, and clears async on disk', asyn
         await store.remove('h2');
         assertEqual((await store.load()).length, 1);
 
+        const noTrim = await store.enforceRetention({unlimited: false, limit: 10});
+        assertEqual(noTrim.changed, false);
+
         await store.clear();
         assertEqual((await store.load()).length, 0);
     } finally {
@@ -329,4 +334,63 @@ test('CallHistoryStore persists, removes, trims, and clears async on disk', asyn
             // Cleanup best-effort.
         }
     }
+});
+
+test('CallHistoryRecorder flushes earlier missed ring if same caller calls again inside grace window', async () => {
+    let clock = 1_700_000_200_000;
+    const settings = createFakeSettings({enabled: true});
+    const store = createMemoryStore();
+    const recorder = new CallHistoryRecorder({
+        settings,
+        store,
+        now: () => clock,
+        answerGraceMs: 2000,
+    });
+
+    // Call 1 rings 10s then ends (missed) -> enters 2s grace window
+    const call1 = createCallRecord({
+        id: 'dev_01|ringing|Alex Rivera',
+        source: CallSource.GSCONNECT,
+        deviceId: 'dev_01',
+        caller: 'Alex Rivera',
+        startedAtMs: clock,
+    });
+    recorder.handleRingingStarted(call1);
+    clock += 10_000;
+    recorder.handleRingingEnded(call1.id);
+
+    // 1 second later (still inside grace window!), Call 2 from SAME caller rings 6s and is answered
+    clock += 1_000;
+    const call2 = createCallRecord({
+        id: 'dev_01|ringing|Alex Rivera',
+        source: CallSource.GSCONNECT,
+        deviceId: 'dev_01',
+        caller: 'Alex Rivera',
+        startedAtMs: clock,
+    });
+    recorder.handleRingingStarted(call2);
+    clock += 6_000;
+    recorder.handleRingingEnded(call2.id);
+    clock += 50;
+    recorder.handleTalkingStarted({
+        id: 'dev_01|talking|Alex Rivera',
+        deviceId: 'dev_01',
+        caller: 'Alex Rivera',
+    });
+    clock += 42_000;
+    recorder.handleTalkingEnded('dev_01|talking|Alex Rivera');
+
+    await new Promise(resolve => GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+        resolve();
+        return GLib.SOURCE_REMOVE;
+    }));
+
+    assertEqual(store.entries.length, 2, 'Should log Call 1 as MISSED and Call 2 as ANSWERED');
+    assertEqual(store.entries[0].outcome, CallOutcome.ANSWERED);
+    assertEqual(store.entries[0].ringDurationSec, 6);
+    assertEqual(store.entries[0].talkDurationSec, 42);
+    assertEqual(store.entries[1].outcome, CallOutcome.MISSED);
+    assertEqual(store.entries[1].ringDurationSec, 10);
+    assertEqual(store.entries[1].talkDurationSec, 0);
+    recorder.destroy();
 });
