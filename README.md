@@ -71,6 +71,9 @@ On GNOME / Wayland, incoming phone calls from GSConnect only show a brief system
   - Includes **10 Quick App Presets**, **Pick from Recent Phone Notifications**, **Include / Exclude** keyword & contact filtering, **Test Rule**, sound modes (`Once`, `Repeat N`, `Loop`, `Silent`), anti-spam cooldown, auto-dismiss, auto-close when cleared on the phone, strict incoming-call priority, and **JSON Export / Import**.
 - **Customizable Appearance & Live Preview (`Preferences → Appearance`):**
   - Real-time miniature preview card inside Preferences + **"Preview Full Overlay"** silent preview button, 5 curated presets, custom background & accent color pickers (automatic WCAG text contrast), and custom background wallpapers (`Cover` / `Contain` + adjustable dimming).
+- **Opt-In Local Call History (`Preferences → History`):**
+  - **Disabled by default** for privacy; when enabled, logs incoming (`Answered` / `Missed`) and optional `Outgoing` calls with caller name, phone device, timestamp, **ring duration**, and **talk duration** in `~/.local/share/gsconnect-call-overlay/call-history.json` (never logs test/preview calls).
+  - Configurable retention (**200 calls** default, custom cap `10–10,000`, or **Unlimited**), live search & status filter, summary statistics, per-call delete, Clear All confirmation, and **Export to CSV / JSON**.
 - **Top Bar Tray (`PanelMenu.Button`):**
   - Persistent **Monitor Incoming Calls** toggle (survives logins/reboots).
   - Quick **Ring Mode** selector & **Speaker Ring Volume** slider.

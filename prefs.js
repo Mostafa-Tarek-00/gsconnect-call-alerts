@@ -7,9 +7,11 @@ import {buildAppearancePage} from './lib/prefs/appearancePage.js';
 import {buildAudioPage} from './lib/prefs/audioPage.js';
 import {buildDiagnosticsPage} from './lib/prefs/diagnosticsPage.js';
 import {buildGeneralPage} from './lib/prefs/generalPage.js';
+import {buildHistoryPage} from './lib/prefs/historyPage.js';
 import {buildRulesPage} from './lib/prefs/rulesPage.js';
 import {PactlClient} from './lib/services/audio/pactlClient.js';
 import {detectToolchain} from './lib/services/audio/toolchain.js';
+import {CallHistoryStore} from './lib/services/callHistoryStore.js';
 import {GSConnectClient} from './lib/services/gsconnectClient.js';
 import {Disposables} from './lib/utils/disposables.js';
 import {setTranslator} from './lib/utils/i18n.js';
@@ -25,10 +27,11 @@ export default class GSConnectCallOverlayPreferences extends ExtensionPreference
         const toolchain = detectToolchain();
         const pactl = new PactlClient(toolchain.pactl);
         const gsconnect = new GSConnectClient();
+        const historyStore = new CallHistoryStore();
         const disposables = new Disposables();
         const cancellable = new Gio.Cancellable();
 
-        window.set_default_size(660, 700);
+        window.set_default_size(680, 720);
         window.add(buildGeneralPage({settingsStore, disposables}));
         window.add(buildAppearancePage({window, settingsStore, disposables, cancellable}));
         window.add(buildAudioPage({
@@ -40,6 +43,13 @@ export default class GSConnectCallOverlayPreferences extends ExtensionPreference
             cancellable,
         }));
         window.add(buildRulesPage({window, settingsStore, disposables, cancellable}));
+        window.add(buildHistoryPage({
+            window,
+            settingsStore,
+            historyStore,
+            disposables,
+            cancellable,
+        }));
         window.add(buildDiagnosticsPage({
             settingsStore,
             toolchain,

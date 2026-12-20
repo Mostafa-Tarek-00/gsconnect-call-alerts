@@ -195,5 +195,36 @@
       <summary>Internal: audio state to restore</summary>
       <description>Internal crash-recovery snapshot of the audio state modified while ringing. Do not edit.</description>
     </key>
+
+    <key name="call-history-enabled" type="b">
+      <default>false</default>
+      <summary>Save call history locally</summary>
+      <description>Opt-in. When enabled, records caller name, call status, ring duration and talk duration in a local JSON file under the user data directory.</description>
+    </key>
+
+    <key name="call-history-track-outgoing" type="b">
+      <default>true</default>
+      <summary>Also record outgoing calls</summary>
+      <description>When call history is enabled, also log outgoing calls detected via GSConnect talking notifications without a preceding incoming ring.</description>
+    </key>
+
+    <key name="call-history-unlimited" type="b">
+      <default>false</default>
+      <summary>Keep unlimited call history</summary>
+      <description>When enabled, keeps every recorded call without pruning older entries.</description>
+    </key>
+
+    <key name="call-history-limit" type="i">
+      <range min="10" max="10000"/>
+      <default>200</default>
+      <summary>Maximum call history entries to keep</summary>
+      <description>Maximum number of recorded calls retained when unlimited history is disabled.</description>
+    </key>
+
+    <key name="call-history-updated" type="s">
+      <default>""</default>
+      <summary>Internal: call history revision marker</summary>
+      <description>Internal timestamp updated after call history writes so an open Preferences window refreshes automatically. Do not edit.</description>
+    </key>
   </schema>
 </schemalist>
