@@ -26,14 +26,18 @@ gsconnect-call-overlay/
     │   ├── subprocess.js        # Async Gio.Subprocess with LC_ALL=C
     │   └── timers.js            # Cancellable GLib timeout promise
     ├── helpers/                 # Pure domain logic (NO Shell imports, 100% unit-testable)
-    │   ├── alertRule.js         # Custom rule schema, keyword parser & JSON Export/Import
+    │   ├── alertRule.js         # Custom rule schema (incl. per-rule volume & Quiet Hours bypass), keywords & JSON Export/Import
     │   ├── audioTopology.js     # Maps sinks -> {speaker, wired, external, defaultOutput}
-    │   ├── callNotificationParser.js  # Filters |ringing| + extracts muteCall Variant
+    │   ├── callHistory.js       # Call history model, retention, filter, stats & CSV/JSON export
+    │   ├── callNotificationParser.js  # Filters |ringing| / |talking| + extracts muteCall Variant
     │   ├── callRecord.js        # CallRecord factory (incl. startedAtMs)
     │   ├── durationFormatter.js # Live ring timer clock formatting (MM:SS / H:MM:SS)
+    │   ├── historyCommon.js     # Shared history retention, timestamps & RFC 4180 UTF-8 CSV builder
+    │   ├── messageHistory.js    # Phone message/alert history capture filter, retention, stats & export
     │   ├── monitorPolicy.js     # Multi-monitor placement (active / primary / all)
     │   ├── notificationHistory.js     # Ring-buffer cache for "Pick from Recent"
     │   ├── pactlParser.js       # Parses `LC_ALL=C pactl list sinks`
+    │   ├── quietHours.js        # 24-hour / overnight Quiet Hours schedule evaluator
     │   ├── ringPlanner.js       # Pure planner: (mode, topology, config) -> lanes/stops
     │   ├── ringStatusFormatter.js     # Single source of truth for audio status strings
     │   ├── ruleMatcher.js       # Android package extraction, GSConnect normalization & phone rule matcher
@@ -48,14 +52,18 @@ gsconnect-call-overlay/
     │   │   ├── ringtonePlayer.js      # Non-blocking pw-play/paplay runner + killAll()
     │   │   ├── sinkStateGuard.js      # Per-port snapshot/restore + crash-recovery JSON
     │   │   ├── ringSession.js         # Executes multi-lane RingPlan concurrently
-    │   │   └── audioManager.js        # High-level audio facade
+    │   │   └── audioManager.js        # High-level audio facade (with mid-ring failover)
+    │   ├── jsonHistoryFile.js   # Shared SerialQueue + async Gio.File JSON list store
+    │   ├── callHistoryStore.js  # Async local JSON store for call-history.json
+    │   ├── messageHistoryStore.js     # Async local JSON store for message-history.json
     │   ├── callTracker.js       # Multi-phone Map<callId, CallRecord> (pure)
     │   ├── gsconnectClient.js   # Async D-Bus: device names + org.gtk.Actions.Activate
     │   └── notificationWatcher.js     # Shell Main.messageTray observer (Shell-only)
     ├── core/                    # Application orchestration
     │   ├── settingsStore.js     # Typed GSettings facade + volume-policy clamping
-    │   ├── callCoordinator.js   # Connects tracker + overlay + audio + GSConnect
-    │   ├── alertCoordinator.js  # Custom alert rules, cooldowns, auto-dismiss & call priority
+    │   ├── callCoordinator.js   # Connects tracker + overlay + audio + Quiet Hours + GSConnect
+    │   ├── callHistoryRecorder.js     # Bridges |ringing| -> |talking| grace window into CallHistoryStore
+    │   ├── alertCoordinator.js  # Custom alert rules, per-rule volume, Quiet Hours, message history & call priority
     │   └── extensionController.js     # Composition root + strict teardown order
     ├── components/              # GNOME Shell UI (St / Clutter / PanelMenu)
     │   ├── common/
@@ -73,13 +81,15 @@ gsconnect-call-overlay/
     │       ├── volumeSliderItem.js    # Quick speaker slider (0–100% or 0–200%)
     │       └── trayIndicator.js       # PanelMenu.Button composition wrapper
     └── prefs/                   # GTK 4 / Libadwaita preferences pages (prefs process only)
-        ├── rowFactory.js        # Reusable GSettings-bound rows & GTK 4 open/save file dialogs
-        ├── generalPage.js       # Monitoring, overlay, monitor mode & debug settings
+        ├── rowFactory.js        # Reusable GSettings-bound rows, file/color pickers, toasts & export wiring
+        ├── generalPage.js       # Monitoring, overlay/banner style, monitor mode & debug settings
         ├── appearancePage.js    # Live preview, color presets, custom colors, custom background image
         ├── themePreviewCard.js  # Real-time GTK 4 CSS miniature preview card
-        ├── audioPage.js         # Ring mode, volume caps, boost opt-in, sink & ringtone
+        ├── audioPage.js         # Ring mode, volume caps, boost opt-in, Quiet Hours, sink & ringtone
         ├── rulesPage.js         # Phone Custom Alerts page (generic examples, Test, Export/Import JSON)
-        ├── ruleEditorDialog.js  # Modal rule editor (10 Quick Presets, Pick from Recent, Include/Exclude, visuals, sound)
+        ├── ruleEditorDialog.js  # Modal rule editor (Presets, Recent, keywords, per-rule volume & Quiet Hours bypass)
+        ├── historyPage.js       # History page with Calls | Messages & Alerts switcher
+        ├── messageHistorySection.js   # Opt-in phone message/alert history controls, filter & CSV/JSON export
         └── diagnosticsPage.js   # Live tools, audio outputs & GSConnect device probe
 ```
 

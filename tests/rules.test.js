@@ -179,3 +179,32 @@ test('ruleMatcher rejects empty wildcard rules with neither appId nor includeKey
         body: 'World',
     }), false);
 });
+
+test('createAlertRule and export/import preserve per-rule volumePercent and overrideQuietHours', () => {
+    const emergency = createAlertRule({
+        id: 'emerg-1',
+        name: 'Emergency Network',
+        appId: 'com.arlosoft.macrodroid',
+        volumePercent: 145,
+        overrideQuietHours: true,
+    });
+    assertEqual(emergency.volumePercent, 145);
+    assertEqual(emergency.overrideQuietHours, true);
+
+    const clamped = createAlertRule({
+        id: 'clamp-1',
+        appId: 'com.whatsapp',
+        volumePercent: 999,
+    });
+    assertEqual(clamped.volumePercent, 200);
+    assertEqual(clamped.overrideQuietHours, false);
+
+    const inherited = createAlertRule({id: 'inh-1', appId: 'com.whatsapp'});
+    assertEqual(inherited.volumePercent, null);
+
+    const imported = importRulesBundle(exportRulesBundle([emergency, inherited]));
+    assertEqual(imported[0].volumePercent, 145);
+    assertEqual(imported[0].overrideQuietHours, true);
+    assertEqual(imported[1].volumePercent, null);
+    assertEqual(imported[1].overrideQuietHours, false);
+});

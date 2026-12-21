@@ -270,6 +270,17 @@
     font-size: 12px;
 }
 
+.gco-tray-quiet-item {
+    color: #93c5fd;
+    font-size: 12px;
+}
+
+.gco-tray-missed-item {
+    color: #ff8a97;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 .gco-tray-volume-box {
     spacing: 6px;
     min-width: 240px;

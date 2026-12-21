@@ -60,23 +60,27 @@ On GNOME / Wayland, incoming phone calls from GSConnect only show a brief system
     - **Overlay Window** *(default)*: opens as a centered floating card (`Windowed`, never forces `F11` or locks your desktop!) with **Minimize**, **Maximize / Restore** (respects Top Bar & Dock), opt-in **Full Screen (`F11`)**, `Esc` to close, and **Multi-Monitor Mode** (`Active`, `Primary`, or `All monitors`).
     - **Pinned Floating Banner**: stays pinned at the top of the screen above all windows (never disappears when hovering or moving the mouse away!) until you click `×`, mute the phone, or expand it into the full window.
   - Both styles include a **live ring duration timer** (`Ringing • MM:SS`), **Mute / Unmute laptop ringtone**, dynamic **Mute Phone + Laptop** (shown only when GSConnect supplies `muteCall`), and full Arabic/English (**RTL/LTR**) typography support.
-- **Safe & Dynamic Audio Management:**
+- **Safe & Dynamic Audio Management & Quiet Hours:**
   - Automatically discovers internal speakers, 3.5mm wired headphones, and Bluetooth / USB / Type-C devices via `LC_ALL=C pactl list sinks`.
   - Supports classic HDA laptops, modern Intel/AMD SOF/UCM2 split-sink laptops, Intel Macs running Linux, and Apple Silicon Macs running Asahi Linux (`speakersafetyd` DSP filter-chain).
   - **Safe volume defaults:** **25%** on laptop speakers (capped at 100% by default; opt-in boost up to **200%** with a warning in Preferences); **50%** on headphones & external devices (**always** capped at 100%).
-  - Six ring modes: `alternate`, `speaker_only`, `wired_only`, `external_only`, `external_and_speaker`, `silent`, plus **Override mute & restore** and **Fallback to laptop speakers**.
+  - Six ring modes: `alternate`, `speaker_only`, `wired_only`, `external_only`, `external_and_speaker`, `silent`, plus **Override mute & restore** and **Fallback to laptop speakers** (including automatic mid-ring failover if an external headphone disconnects mid-call).
+  - **Quiet Hours (`Preferences → Audio`):** optional 24-hour schedule (supports overnight windows like `23:00 – 07:00`) that keeps visual call overlays and banners visible while muting laptop ringtones automatically, with an option to silence custom app alerts too (while allowing individual emergency rules to bypass Quiet Hours).
   - Per-port volume, mute, and active-port snapshot & restoration on close, mute, call end, `disable()`, and crash recovery via GSettings.
 - **Custom Phone App Alert Rules (`Preferences → Alerts`):**
-  - Trigger a **Pinned Floating Banner** or **Full Overlay Window** with custom logo, colors, and sound for specific mirrored Android apps via GSConnect (e.g. **MacroDroid**, **WhatsApp** VIP contacts, **SMS** alerts).
+  - Trigger a **Pinned Floating Banner** or **Full Overlay Window** with custom logo, colors, **per-rule ring volume** (e.g. `120%` for emergency alerts or `35%` for VIP chats, respecting the global boost policy & 100% headphone cap), optional **Bypass Quiet Hours (Emergency)** flag, and custom sound for specific mirrored Android apps via GSConnect (e.g. **MacroDroid**, **WhatsApp** VIP contacts, **SMS** alerts).
   - Includes **10 Quick App Presets**, **Pick from Recent Phone Notifications**, **Include / Exclude** keyword & contact filtering, **Test Rule**, sound modes (`Once`, `Repeat N`, `Loop`, `Silent`), anti-spam cooldown, auto-dismiss, auto-close when cleared on the phone, strict incoming-call priority, and **JSON Export / Import**.
 - **Customizable Appearance & Live Preview (`Preferences → Appearance`):**
   - Real-time miniature preview card inside Preferences + **"Preview Full Overlay"** silent preview button, 5 curated presets, custom background & accent color pickers (automatic WCAG text contrast), and custom background wallpapers (`Cover` / `Contain` + adjustable dimming).
-- **Opt-In Local Call History (`Preferences → History`):**
-  - **Disabled by default** for privacy; when enabled, logs incoming (`Answered` / `Missed`) and optional `Outgoing` calls with caller name, phone device, timestamp, **ring duration**, and **talk duration** in `~/.local/share/gsconnect-call-overlay/call-history.json` (never logs test/preview calls).
-  - Configurable retention (**200 calls** default, custom cap `10–10,000`, or **Unlimited**), live search & status filter, summary statistics, per-call delete, Clear All confirmation, and **Export to CSV / JSON**.
+- **Opt-In Local Call & Message History (`Preferences → History`):**
+  - **Both Call History and Message/Alert History are disabled by default** for privacy and stored strictly locally under `~/.local/share/gsconnect-call-overlay/` (test and preview alerts are never recorded).
+  - **Calls view:** logs incoming (`Answered` / `Missed`) and optional `Outgoing` calls with caller name, phone device, timestamp, **ring duration**, and **talk duration**.
+  - **Messages & Alerts view:** choose whether to log **Matched Alert Rules only**, **Selected Android Apps** (quick toggles for WhatsApp, MacroDroid, Telegram, SMS, etc., plus custom package IDs), or **All Mirrored Phone Notifications**.
+  - Both views support configurable retention (**200 entries** default, custom cap `10–10,000`, or **Unlimited**), live search & filter dropdowns, summary statistics, pagination, single-entry delete, Clear All confirmation, and **Export to CSV (UTF-8) / JSON**.
 - **Top Bar Tray (`PanelMenu.Button`):**
-  - Persistent **Monitor Incoming Calls** toggle (survives logins/reboots).
+  - Persistent **Monitor Incoming Calls** toggle (survives logins/reboots) and live **Quiet Hours active** notice when scheduled silence is in effect.
   - Quick **Ring Mode** selector & **Speaker Ring Volume** slider.
+  - Clickable **Last missed call** preview (shown when Call History is enabled) + one-click **Call History** shortcut jumping straight to `Preferences → History`.
   - **Test Ring Overlay** / **Stop Test Ring**, **Stop Ringing / Close Overlay**, **Show Incoming Call Overlay** (when minimized), and **Preferences**.
 
 ---

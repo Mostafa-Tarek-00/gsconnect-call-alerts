@@ -226,5 +226,77 @@
       <summary>Internal: call history revision marker</summary>
       <description>Internal timestamp updated after call history writes so an open Preferences window refreshes automatically. Do not edit.</description>
     </key>
+
+    <key name="quiet-hours-enabled" type="b">
+      <default>false</default>
+      <summary>Enable Quiet Hours</summary>
+      <description>Automatically mute laptop ringtones during the scheduled quiet window while still showing the visual overlay or banner.</description>
+    </key>
+
+    <key name="quiet-hours-start" type="s">
+      <default>"23:00"</default>
+      <summary>Quiet Hours start time (HH:MM)</summary>
+      <description>24-hour local start time for Quiet Hours (e.g. 23:00 or 00:00).</description>
+    </key>
+
+    <key name="quiet-hours-end" type="s">
+      <default>"07:00"</default>
+      <summary>Quiet Hours end time (HH:MM)</summary>
+      <description>24-hour local end time for Quiet Hours (e.g. 07:00).</description>
+    </key>
+
+    <key name="quiet-hours-apply-alerts" type="b">
+      <default>true</default>
+      <summary>Silence custom app alerts during Quiet Hours</summary>
+      <description>When enabled, custom phone app alert rules are also muted during Quiet Hours unless a rule explicitly enables Bypass Quiet Hours.</description>
+    </key>
+
+    <key name="message-history-enabled" type="b">
+      <default>false</default>
+      <summary>Save phone notification and message history locally</summary>
+      <description>Opt-in. When enabled, records selected Android app notifications (e.g. WhatsApp, MacroDroid, SMS) received via GSConnect in a local JSON file.</description>
+    </key>
+
+    <key name="message-history-mode" type="s">
+      <choices>
+        <choice value="matched_rules"/>
+        <choice value="selected_apps"/>
+        <choice value="all_phone"/>
+      </choices>
+      <default>"matched_rules"</default>
+      <summary>Which phone notifications to record</summary>
+      <description>Choose whether to log only notifications matching active alert rules (matched_rules), notifications from specific selected apps (selected_apps), or all phone apps (all_phone).</description>
+    </key>
+
+    <key name="message-history-apps" type="s">
+      <default>"[]"</default>
+      <summary>Selected Android package IDs for message history (JSON)</summary>
+      <description>JSON array of Android package names (e.g. ["com.whatsapp", "com.arlosoft.macrodroid"]) recorded when message-history-mode is selected_apps.</description>
+    </key>
+
+    <key name="message-history-unlimited" type="b">
+      <default>false</default>
+      <summary>Keep unlimited message history</summary>
+      <description>When enabled, keeps every recorded notification without pruning older entries.</description>
+    </key>
+
+    <key name="message-history-limit" type="i">
+      <range min="10" max="10000"/>
+      <default>200</default>
+      <summary>Maximum message history entries to keep</summary>
+      <description>Maximum number of recorded notifications retained when unlimited message history is disabled.</description>
+    </key>
+
+    <key name="message-history-updated" type="s">
+      <default>""</default>
+      <summary>Internal: message history revision marker</summary>
+      <description>Internal timestamp updated after message history writes so an open Preferences window refreshes automatically. Do not edit.</description>
+    </key>
+
+    <key name="prefs-target-page" type="s">
+      <default>""</default>
+      <summary>Internal: initial preferences page target</summary>
+      <description>Internal page hint written by the top-bar tray before opening Preferences (e.g. "history"). Do not edit.</description>
+    </key>
   </schema>
 </schemalist>

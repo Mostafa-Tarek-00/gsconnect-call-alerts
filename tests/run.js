@@ -4,6 +4,8 @@ import './calls.test.js';
 import './display.test.js';
 import './guard.test.js';
 import './history.test.js';
+import './messageHistory.test.js';
+import './quietHours.test.js';
 import './rules.test.js';
 import './theme.test.js';
 
