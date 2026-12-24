@@ -77,6 +77,11 @@
 
 /* --- Center Call Details -------------------------------------------------- */
 
+/* St applies the alignment of the theme, so it has to be set here. */
+.gco-centered {
+    text-align: center;
+}
+
 .gco-details {
     spacing: 16px;
     padding: 16px 24px;
@@ -199,31 +204,34 @@
     background-color: rgba(0, 0, 0, 0.16);
 }
 
+/* White text needs a contrast of at least 4.5 on all of these, also on hover.
+ * Close is not green: it only closes the window and does not answer the call. */
+
 .gco-btn-close {
-    background-color: #2e7d32;
-    color: #ffffff;
-}
-
-.gco-btn-close:hover {
-    background-color: #388e3c;
-}
-
-.gco-btn-ring-mute {
-    background-color: #e65100;
-    color: #ffffff;
-}
-
-.gco-btn-ring-mute:hover {
-    background-color: #f57c00;
-}
-
-.gco-btn-ring-muted {
     background-color: #455a64;
     color: #ffffff;
 }
 
-.gco-btn-ring-muted:hover {
+.gco-btn-close:hover {
     background-color: #546e7a;
+}
+
+.gco-btn-ring-mute {
+    background-color: #b84300;
+    color: #ffffff;
+}
+
+.gco-btn-ring-mute:hover {
+    background-color: #c94a00;
+}
+
+.gco-btn-ring-muted {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.gco-btn-ring-muted:hover {
+    background-color: #327d36;
 }
 
 .gco-btn-mute-phone {
@@ -237,8 +245,44 @@
 
 .gco-shortcut-hint {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.7);
     padding-top: 4px;
+}
+
+/* --- Compact Card, for low screens ---------------------------------------- */
+
+.gco-card-compact .gco-card-scrim {
+    padding: 14px 24px;
+    spacing: 10px;
+}
+
+.gco-card-compact .gco-details {
+    spacing: 8px;
+    padding: 4px 24px;
+}
+
+.gco-card-compact .gco-call-badge {
+    width: 56px;
+    height: 56px;
+}
+
+.gco-card-compact .gco-call-badge-icon {
+    icon-size: 28px;
+}
+
+.gco-card-compact .gco-caller-name {
+    font-size: 34px;
+}
+
+.gco-card-compact .gco-actions {
+    padding-top: 0;
+}
+
+.gco-card-compact .gco-btn-close,
+.gco-card-compact .gco-btn-ring-mute,
+.gco-card-compact .gco-btn-ring-muted,
+.gco-card-compact .gco-btn-mute-phone {
+    padding: 9px 18px;
 }
 
 /* --- Top Bar Tray Indicator ----------------------------------------------- */
@@ -342,7 +386,8 @@
     font-weight: 700;
 }
 
-.gco-banner-timer {
+.gco-banner-timer,
+.gco-banner-status {
     font-size: 11px;
     font-weight: 700;
     font-feature-settings: "tnum";

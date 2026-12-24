@@ -1,0 +1,1879 @@
+# Arabic translation of GSConnect Call Alerts.
+# This file is distributed under the same license as the GSConnect Call Alerts package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GSConnect Call Alerts\n"
+"Report-Msgid-Bugs-To: https://github.com/Mostafa-Tarek-00/gsconnect-call-"
+"alerts/issues\n"
+"POT-Creation-Date: 2026-12-23 14:05+0200\n"
+"PO-Revision-Date: 2026-12-23 08:19+0200\n"
+"Last-Translator: GSConnect Call Alerts contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: lib/components/alertBanner/alertBanner.js:103
+#: lib/components/alertBanner/alertBanner.js:300
+msgid "Phone Alert"
+msgstr "تنبيه من الهاتف"
+
+#: lib/components/alertBanner/alertBanner.js:104
+msgid "Alert"
+msgstr "تنبيه"
+
+#: lib/components/alertBanner/alertBanner.js:146
+msgid "Unmute laptop ring"
+msgstr "إلغاء كتم رنين الحاسوب"
+
+#: lib/components/alertBanner/alertBanner.js:146
+#: lib/components/alertBanner/alertBanner.js:262
+msgid "Mute laptop ring"
+msgstr "كتم رنين الحاسوب"
+
+#: lib/components/alertBanner/alertBanner.js:268
+msgid "Mute phone and laptop"
+msgstr "كتم الهاتف والحاسوب"
+
+#: lib/components/alertBanner/alertBanner.js:276
+msgid "Expand to overlay window"
+msgstr "التوسيع إلى نافذة المكالمة"
+
+#: lib/components/alertBanner/alertBanner.js:284
+#: lib/components/callOverlay/overlayActions.js:34
+#: lib/prefs/themePreviewCard.js:103
+msgid "Close"
+msgstr "إغلاق"
+
+#: lib/components/callOverlay/callDetails.js:103
+#: lib/core/callCoordinator.js:596
+#, javascript-format
+msgid "Call ended on %s"
+msgstr "انتهت المكالمة على %s"
+
+#: lib/components/callOverlay/callDetails.js:103
+#: lib/core/callCoordinator.js:596
+msgid "Call ended"
+msgstr "انتهت المكالمة"
+
+#: lib/components/callOverlay/callDetails.js:104
+#: lib/core/callCoordinator.js:597
+#, javascript-format
+msgid "Incoming call on %s"
+msgstr "مكالمة واردة على %s"
+
+#: lib/components/callOverlay/callDetails.js:104
+#: lib/core/callCoordinator.js:597
+msgid "Incoming call"
+msgstr "مكالمة واردة"
+
+#: lib/components/callOverlay/callDetails.js:111
+msgid "+1 other call"
+msgstr "+1 مكالمة أخرى"
+
+#: lib/components/callOverlay/callDetails.js:112
+#, javascript-format
+msgid "+%s other calls"
+msgstr "+%s مكالمات أخرى"
+
+#: lib/components/callOverlay/callDetails.js:115
+#: lib/components/tray/trayIndicator.js:312 lib/core/callCoordinator.js:602
+msgid "Unknown Caller"
+msgstr "متصل غير معروف"
+
+#: lib/components/callOverlay/callOverlay.js:276
+#: lib/components/callOverlay/callOverlay.js:306
+msgid "Incoming Call"
+msgstr "مكالمة واردة"
+
+#: lib/components/callOverlay/mirrorOverlay.js:41
+msgid "Controls on main screen"
+msgstr "أزرار التحكم على الشاشة الرئيسية"
+
+#: lib/components/callOverlay/overlayActions.js:41
+#: lib/components/callOverlay/overlayActions.js:74
+msgid "Mute Laptop Ring"
+msgstr "كتم رنين الحاسوب"
+
+#: lib/components/callOverlay/overlayActions.js:48
+msgid "Mute Phone + Laptop"
+msgstr "كتم الهاتف + الحاسوب"
+
+#: lib/components/callOverlay/overlayActions.js:70
+msgid "Unmute Laptop Ring"
+msgstr "إلغاء كتم رنين الحاسوب"
+
+#: lib/components/callOverlay/overlayHeader.js:60
+msgid "Minimize"
+msgstr "تصغير"
+
+#: lib/components/callOverlay/overlayHeader.js:67
+#: lib/components/callOverlay/overlayHeader.js:98
+#: lib/components/callOverlay/overlayHeader.js:108
+msgid "Maximize"
+msgstr "تكبير"
+
+#: lib/components/callOverlay/overlayHeader.js:74
+#: lib/components/callOverlay/overlayHeader.js:96
+msgid "Exit Full Screen (F11)"
+msgstr "الخروج من ملء الشاشة (F11)"
+
+#: lib/components/callOverlay/overlayHeader.js:101
+#: lib/components/callOverlay/overlayHeader.js:106
+msgid "Full Screen (F11)"
+msgstr "ملء الشاشة (F11)"
+
+#: lib/components/callOverlay/overlayHeader.js:103
+msgid "Restore"
+msgstr "استعادة"
+
+#: lib/components/tray/ringModeSubMenu.js:22 lib/prefs/audioPage.js:88
+msgid "Ring Mode"
+msgstr "وضع الرنين"
+
+#: lib/components/tray/trayIndicator.js:111
+msgid "Stop Test Ring"
+msgstr "إيقاف الرنين التجريبي"
+
+#: lib/components/tray/trayIndicator.js:112
+#: lib/components/tray/trayIndicator.js:234
+msgid "Test Ring Overlay"
+msgstr "تجربة نافذة الرنين"
+
+#: lib/components/tray/trayIndicator.js:145
+msgid "Show Incoming Call Overlay"
+msgstr "إظهار نافذة المكالمة الواردة"
+
+#: lib/components/tray/trayIndicator.js:155
+msgid "Stop Ringing / Close Overlay"
+msgstr "إيقاف الرنين / إغلاق النافذة"
+
+#: lib/components/tray/trayIndicator.js:188 lib/prefs/generalPage.js:34
+msgid "Monitor Incoming Calls"
+msgstr "مراقبة المكالمات الواردة"
+
+#: lib/components/tray/trayIndicator.js:227
+msgid "Call History"
+msgstr "سجل المكالمات"
+
+#: lib/components/tray/trayIndicator.js:246
+msgid "Preferences"
+msgstr "التفضيلات"
+
+#: lib/components/tray/trayIndicator.js:295
+#, javascript-format
+msgid "Quiet Hours active (%s)"
+msgstr "ساعات الهدوء مفعّلة (%s)"
+
+#: lib/components/tray/trayIndicator.js:311
+#, javascript-format
+msgid "Last missed: %s (%s)"
+msgstr "آخر مكالمة فائتة: %s (%s)"
+
+#: lib/components/tray/volumeSliderItem.js:41
+msgid "Speaker Ring Volume"
+msgstr "مستوى رنين السماعة"
+
+#: lib/components/tray/volumeSliderItem.js:64
+msgid "Laptop speaker ring volume"
+msgstr "مستوى رنين سماعة الحاسوب"
+
+#: lib/core/alertCoordinator.js:189
+msgid "Phone App"
+msgstr "تطبيق الهاتف"
+
+#: lib/core/alertCoordinator.js:190
+msgid "Test Alert"
+msgstr "تنبيه تجريبي"
+
+#: lib/core/alertCoordinator.js:191
+msgid "Testing custom phone app alert rule"
+msgstr "تجربة قاعدة تنبيه مخصصة لتطبيق على الهاتف"
+
+#: lib/core/callCoordinator.js:248
+msgid "Test Device"
+msgstr "جهاز تجريبي"
+
+#: lib/core/callCoordinator.js:249
+msgid "Incoming Test Call"
+msgstr "مكالمة تجريبية واردة"
+
+#: lib/core/callCoordinator.js:250
+msgid "Testing call display and laptop ringtone routing"
+msgstr "تجربة عرض المكالمة وتوجيه صوت الرنين على الحاسوب"
+
+#: lib/core/callCoordinator.js:259
+msgid "Theme Preview"
+msgstr "معاينة المظهر"
+
+#: lib/core/callCoordinator.js:260 lib/prefs/themePreviewCard.js:88
+msgid "Caller Name — اسم المتصل"
+msgstr "اسم المتصل — Caller Name"
+
+#: lib/core/callCoordinator.js:261
+msgid "Silent live preview"
+msgstr "معاينة حية صامتة"
+
+#: lib/core/callCoordinator.js:635
+msgid "Answer on your phone"
+msgstr "الرد من هاتفك"
+
+#: lib/helpers/alertRule.js:173
+msgid "Overlay Window (Windowed / Maximize / Full Screen)"
+msgstr "نافذة مكالمة (عادية / مكبّرة / ملء الشاشة)"
+
+#: lib/helpers/alertRule.js:174
+msgid "Pinned Floating Banner (stays until closed)"
+msgstr "شريط عائم مثبّت (يبقى حتى إغلاقه)"
+
+#: lib/helpers/alertRule.js:180
+msgid "Title / Sender only (e.g. WhatsApp contact or MacroDroid title)"
+msgstr "العنوان / المرسل فقط (مثل جهة اتصال WhatsApp أو عنوان MacroDroid)"
+
+#: lib/helpers/alertRule.js:182
+msgid "Message body only"
+msgstr "نص الرسالة فقط"
+
+#: lib/helpers/alertRule.js:184
+msgid "Title and message body"
+msgstr "العنوان ونص الرسالة"
+
+#: lib/helpers/alertRule.js:191
+msgid "Play sound once"
+msgstr "تشغيل الصوت مرة واحدة"
+
+#: lib/helpers/alertRule.js:193
+msgid "Repeat sound N times"
+msgstr "تكرار الصوت عددًا محددًا من المرات"
+
+#: lib/helpers/alertRule.js:195
+msgid "Loop sound until dismissed"
+msgstr "تكرار الصوت حتى الإغلاق"
+
+#: lib/helpers/alertRule.js:197
+msgid "Silent (visual alert only)"
+msgstr "صامت (تنبيه مرئي فقط)"
+
+#: lib/helpers/durationFormatter.js:47
+#, javascript-format
+msgid "Rang for %s"
+msgstr "رنّ لمدة %s"
+
+#: lib/helpers/durationFormatter.js:48
+#, javascript-format
+msgid "Ringing • %s"
+msgstr "يرن • %s"
+
+#: lib/helpers/monitorPolicy.js:44
+msgid "Active monitor (where cursor is)"
+msgstr "الشاشة النشطة (حيث مؤشر الفأرة)"
+
+#: lib/helpers/monitorPolicy.js:46
+msgid "Primary monitor only"
+msgstr "الشاشة الأساسية فقط"
+
+#: lib/helpers/monitorPolicy.js:48
+msgid "All monitors"
+msgstr "كل الشاشات"
+
+#: lib/helpers/ringStatusFormatter.js:13
+msgid "Alternate (laptop ↔ 3.5mm, plus Bluetooth/USB)"
+msgstr "بالتناوب (الحاسوب ↔ 3.5mm، مع Bluetooth/USB)"
+
+#: lib/helpers/ringStatusFormatter.js:14
+msgid "Laptop speaker only"
+msgstr "سماعة الحاسوب فقط"
+
+#: lib/helpers/ringStatusFormatter.js:15
+msgid "3.5mm headphones only"
+msgstr "سماعات الرأس 3.5mm فقط"
+
+#: lib/helpers/ringStatusFormatter.js:16
+msgid "Bluetooth / USB / Type-C only"
+msgstr "Bluetooth / USB / Type-C فقط"
+
+#: lib/helpers/ringStatusFormatter.js:17
+msgid "Laptop speaker + Bluetooth / USB"
+msgstr "سماعة الحاسوب + Bluetooth / USB"
+
+#: lib/helpers/ringStatusFormatter.js:18
+msgid "Silent (overlay only)"
+msgstr "صامت (نافذة المكالمة فقط)"
+
+#: lib/helpers/ringStatusFormatter.js:26
+msgid "Laptop speaker"
+msgstr "سماعة الحاسوب"
+
+#: lib/helpers/ringStatusFormatter.js:27
+msgid "3.5mm headphones"
+msgstr "سماعات الرأس 3.5mm"
+
+#: lib/helpers/ringStatusFormatter.js:28
+msgid "External device"
+msgstr "جهاز خارجي"
+
+#: lib/helpers/ringStatusFormatter.js:29
+msgid "Default output"
+msgstr "المخرج الافتراضي"
+
+#: lib/helpers/ringStatusFormatter.js:42
+msgid "Laptop ringtone muted"
+msgstr "كُتم رنين الحاسوب"
+
+#: lib/helpers/ringStatusFormatter.js:44
+msgid "Silent mode — overlay only"
+msgstr "الوضع الصامت — نافذة المكالمة فقط"
+
+#: lib/helpers/ringStatusFormatter.js:46
+msgid "Quiet Hours — ringtone silenced"
+msgstr "ساعات الهدوء — الرنين صامت"
+
+#: lib/helpers/ringStatusFormatter.js:48
+msgid "Do Not Disturb — ringtone silenced"
+msgstr "عدم الإزعاج — الرنين صامت"
+
+#: lib/helpers/ringStatusFormatter.js:50
+msgid "Screen locked — ringtone silenced"
+msgstr "الشاشة مقفلة — الرنين صامت"
+
+#: lib/helpers/ringStatusFormatter.js:52
+msgid "No audio player found (install pipewire-bin or pulseaudio-utils)"
+msgstr "لا يوجد مشغّل صوت (ثبّت pipewire-bin أو pulseaudio-utils)"
+
+#: lib/helpers/ringStatusFormatter.js:54
+msgid "No ringtone file found — choose one in preferences"
+msgstr "لا يوجد ملف رنين — اختر ملفًا من التفضيلات"
+
+#: lib/helpers/ringStatusFormatter.js:56
+msgid "No output available for the selected ring mode, or its volume is 0%"
+msgstr "لا يوجد مخرج صوت متاح لوضع الرنين المحدد، أو أن مستواه 0%"
+
+#: lib/helpers/ringStatusFormatter.js:58
+msgid "Ringtone playback failed"
+msgstr "فشل تشغيل الرنين"
+
+#: lib/helpers/ringStatusFormatter.js:72
+msgid "Silent mode"
+msgstr "الوضع الصامت"
+
+#: lib/helpers/ringStatusFormatter.js:73 lib/prefs/quietHoursGroup.js:21
+msgid "Quiet Hours"
+msgstr "ساعات الهدوء"
+
+#: lib/helpers/ringStatusFormatter.js:74
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+#: lib/helpers/ringStatusFormatter.js:83
+msgid "pactl not found: ring volume and output routing are disabled"
+msgstr "تعذّر العثور على pactl: التحكم في مستوى الرنين ومخرج الصوت معطّل"
+
+#: lib/helpers/ringStatusFormatter.js:85
+msgid "Neither pw-play nor paplay found: the laptop cannot ring"
+msgstr "تعذّر العثور على pw-play أو paplay: لا يمكن للحاسوب أن يرن"
+
+#: lib/helpers/ringStatusFormatter.js:94
+#, javascript-format
+msgid "Ringing: %s"
+msgstr "يرن: %s"
+
+#: lib/helpers/ringStatusFormatter.js:98
+msgid "selected device not connected — fell back to laptop speaker"
+msgstr "الجهاز المحدد غير متصل — تم التحويل إلى سماعة الحاسوب"
+
+#: lib/helpers/ringStatusFormatter.js:100
+msgid "volume left unmanaged"
+msgstr "مستوى الصوت تُرك دون تغيير"
+
+#: lib/helpers/ruleMatcher.js:128
+msgid "Missed call"
+msgstr "مكالمة فائتة"
+
+#: lib/helpers/ruleMatcher.js:132
+msgid "Messages"
+msgstr "الرسائل"
+
+#. Translators: %s is a key combination. Put it last in right-to-left
+#. languages, because the first word sets the direction of the line.
+#: lib/helpers/shortcutHint.js:34
+#, javascript-format
+msgid "%s: close"
+msgstr "إغلاق: %s"
+
+#: lib/helpers/shortcutHint.js:37
+#, javascript-format
+msgid "%s: mute or unmute"
+msgstr "كتم الصوت أو تشغيله: %s"
+
+#: lib/helpers/shortcutHint.js:40
+msgid "After clicking this window: Esc closes it, F11 toggles full screen"
+msgstr "بعد النقر على هذه النافذة: Esc يغلقها، وF11 يبدّل ملء الشاشة"
+
+#: lib/helpers/themeHelper.js:16
+msgid "Crimson Night"
+msgstr "ليلة قرمزية"
+
+#: lib/helpers/themeHelper.js:17
+msgid "Midnight Blue"
+msgstr "أزرق منتصف الليل"
+
+#: lib/helpers/themeHelper.js:18
+msgid "Emerald Slate"
+msgstr "أخضر زمردي"
+
+#: lib/helpers/themeHelper.js:19
+msgid "Obsidian Purple"
+msgstr "بنفسجي داكن"
+
+#: lib/helpers/themeHelper.js:20
+msgid "Pure Charcoal"
+msgstr "فحمي"
+
+#: lib/prefs/appearancePage.js:33
+msgid "Appearance"
+msgstr "المظهر"
+
+#: lib/prefs/appearancePage.js:46
+msgid "Live Preview"
+msgstr "معاينة حية"
+
+#: lib/prefs/appearancePage.js:47
+msgid "Updates instantly as you change colors, background image or dimming."
+msgstr "تتحدث فورًا عند تغيير الألوان أو صورة الخلفية أو التعتيم."
+
+#: lib/prefs/appearancePage.js:51
+msgid "Preview Full Overlay"
+msgstr "معاينة النافذة كاملة"
+
+#: lib/prefs/appearancePage.js:58
+msgid "Opening silent overlay preview (press Esc to close)"
+msgstr "جارٍ فتح معاينة صامتة (اضغط Esc للإغلاق)"
+
+#: lib/prefs/appearancePage.js:73
+msgid "Overlay Colors"
+msgstr "ألوان نافذة المكالمة"
+
+#: lib/prefs/appearancePage.js:74
+msgid ""
+"Pick a preset or choose any custom background and accent color. Text "
+"contrast adjusts automatically."
+msgstr "اختر مظهرًا جاهزًا أو أي لون للخلفية والتمييز. يُضبط تباين النص تلقائيًا."
+
+#: lib/prefs/appearancePage.js:78
+msgid "Reset Theme"
+msgstr "إعادة ضبط المظهر"
+
+#: lib/prefs/appearancePage.js:87
+msgid "Custom"
+msgstr "مخصص"
+
+#: lib/prefs/appearancePage.js:90
+msgid "Color Preset"
+msgstr "مظهر جاهز"
+
+#: lib/prefs/appearancePage.js:122
+msgid "Background Color"
+msgstr "لون الخلفية"
+
+#: lib/prefs/appearancePage.js:123
+msgid "Base surface color of the incoming call screen"
+msgstr "اللون الأساسي لشاشة المكالمة الواردة"
+
+#: lib/prefs/appearancePage.js:131
+msgid "Accent Color"
+msgstr "لون التمييز"
+
+#: lib/prefs/appearancePage.js:132
+msgid "Used for the call badge, device heading and windowed card border"
+msgstr "يُستخدم لشارة المكالمة واسم الجهاز وإطار النافذة"
+
+#: lib/prefs/appearancePage.js:144
+msgid "Custom Background Image"
+msgstr "صورة خلفية مخصصة"
+
+#: lib/prefs/appearancePage.js:145
+msgid "Optionally display a custom wallpaper behind the call overlay."
+msgstr "يمكنك عرض صورة من اختيارك خلف نافذة المكالمة."
+
+#: lib/prefs/appearancePage.js:148
+msgid "Background Image"
+msgstr "صورة الخلفية"
+
+#: lib/prefs/appearancePage.js:149
+msgid "Choose Image…"
+msgstr "اختيار صورة…"
+
+#: lib/prefs/appearancePage.js:152
+msgid "Remove background image"
+msgstr "إزالة صورة الخلفية"
+
+#: lib/prefs/appearancePage.js:165
+msgid "Image Scaling"
+msgstr "تحجيم الصورة"
+
+#: lib/prefs/appearancePage.js:167
+msgid "Fill (Cover)"
+msgstr "ملء (قص الزائد)"
+
+#: lib/prefs/appearancePage.js:168
+msgid "Fit Entire Image (Contain)"
+msgstr "احتواء الصورة كاملة"
+
+#: lib/prefs/appearancePage.js:176
+msgid "Background Dimming (%)"
+msgstr "تعتيم الخلفية (%)"
+
+#: lib/prefs/appearancePage.js:177
+msgid "Dark overlay placed over the image so caller text remains easy to read"
+msgstr "طبقة داكنة فوق الصورة ليبقى اسم المتصل سهل القراءة"
+
+#: lib/prefs/appearancePage.js:191
+msgid "None (using solid background color)"
+msgstr "بلا صورة (لون خلفية ثابت)"
+
+#: lib/prefs/appearancePage.js:195
+#, javascript-format
+msgid "File not found: %s"
+msgstr "الملف غير موجود: %s"
+
+#: lib/prefs/appearancePage.js:202
+msgid "Choose Background Image"
+msgstr "اختيار صورة الخلفية"
+
+#: lib/prefs/appearancePage.js:203 lib/prefs/ruleEditorDialog.js:277
+msgid "Image files"
+msgstr "ملفات الصور"
+
+#: lib/prefs/audioPage.js:39
+msgid "Audio"
+msgstr "الصوت"
+
+#: lib/prefs/audioPage.js:57
+msgid "Missing Audio Tools"
+msgstr "أدوات صوت ناقصة"
+
+#: lib/prefs/audioPage.js:58
+msgid ""
+"The overlay still works, but audio control is limited until these packages "
+"are installed."
+msgstr "تعمل نافذة المكالمة، لكن التحكم في الصوت محدود حتى تُثبَّت هذه الحزم."
+
+#: lib/prefs/audioPage.js:63
+msgid ""
+"Install pipewire-bin (or pulseaudio-utils / libpulse) via your distribution "
+"package manager"
+msgstr ""
+"ثبّت pipewire-bin (أو pulseaudio-utils / libpulse) من مدير الحزم في توزيعتك"
+
+#: lib/prefs/audioPage.js:73
+msgid "Routing and Behavior"
+msgstr "التوجيه والسلوك"
+
+#: lib/prefs/audioPage.js:74
+msgid ""
+"Audio sinks and headphone jacks are discovered dynamically via PipeWire / "
+"PulseAudio."
+msgstr "تُكتشف مخارج الصوت وسماعات الرأس تلقائيًا عبر PipeWire / PulseAudio."
+
+#: lib/prefs/audioPage.js:79
+msgid "Refresh connected audio devices"
+msgstr "تحديث أجهزة الصوت المتصلة"
+
+#: lib/prefs/audioPage.js:96
+msgid "Override Mute & Restore Original State"
+msgstr "تجاوز الكتم ثم استعادة الحالة الأصلية"
+
+#: lib/prefs/audioPage.js:97
+msgid ""
+"Temporarily unmute and apply ring volume, then restore original port, volume "
+"and mute state"
+msgstr ""
+"إلغاء الكتم وضبط مستوى الرنين مؤقتًا، ثم استعادة المنفذ ومستوى الصوت والكتم "
+"كما كانت"
+
+#: lib/prefs/audioPage.js:103
+msgid "Fallback to Laptop Speakers"
+msgstr "الرجوع إلى سماعات الحاسوب"
+
+#: lib/prefs/audioPage.js:104
+msgid ""
+"Ring on laptop speakers when the selected wired or external device is not "
+"connected"
+msgstr ""
+"الرنين على سماعات الحاسوب عندما لا يكون الجهاز السلكي أو الخارجي المحدد متصلًا"
+
+#: lib/prefs/audioPage.js:108
+msgid "Preferred External Device"
+msgstr "الجهاز الخارجي المفضل"
+
+#: lib/prefs/audioPage.js:109
+msgid ""
+"Used for Bluetooth, USB and Type-C modes when multiple external outputs are "
+"connected"
+msgstr "يُستخدم لأوضاع Bluetooth وUSB وType-C عند اتصال أكثر من مخرج خارجي"
+
+#: lib/prefs/audioPage.js:123
+msgid "Auto (default connected Bluetooth / USB)"
+msgstr "تلقائي (جهاز Bluetooth / USB المتصل الافتراضي)"
+
+#: lib/prefs/audioPage.js:129
+#, javascript-format
+msgid "%s (not connected)"
+msgstr "%s (غير متصل)"
+
+#: lib/prefs/audioPage.js:156
+msgid "Ring Volume"
+msgstr "مستوى الرنين"
+
+#: lib/prefs/audioPage.js:158
+#, no-javascript-format
+msgid ""
+"Safe defaults: 25% on laptop speakers and 50% on headphones / external "
+"devices."
+msgstr ""
+"مستويات افتراضية آمنة: 25% لسماعات الحاسوب و50% لسماعات الرأس والأجهزة "
+"الخارجية."
+
+#: lib/prefs/audioPage.js:164
+msgid "Laptop Speaker Ring Volume (%)"
+msgstr "مستوى رنين سماعة الحاسوب (%)"
+
+#: lib/prefs/audioPage.js:165
+msgid "Default is 25%. Ranges up to 100%, or 200% when boost is enabled below"
+msgstr "الافتراضي 25%. الحد الأقصى 100%، أو 200% عند تفعيل الرفع الإضافي أدناه"
+
+#: lib/prefs/audioPage.js:175
+msgid "Allow Volume Boost up to 200%"
+msgstr "السماح برفع الصوت حتى 200%"
+
+#: lib/prefs/audioPage.js:176
+msgid ""
+"Warning: boosting laptop speakers above 100% can cause distortion or "
+"hardware damage. Headphones and external devices remain capped at 100%."
+msgstr ""
+"تحذير: رفع سماعات الحاسوب فوق 100% قد يشوّه الصوت أو يتلف السماعات. تبقى "
+"سماعات الرأس والأجهزة الخارجية بحد أقصى 100%."
+
+#: lib/prefs/audioPage.js:191
+msgid "Headphones / External Ring Volume (%)"
+msgstr "مستوى رنين سماعات الرأس / الأجهزة الخارجية (%)"
+
+#: lib/prefs/audioPage.js:192
+msgid ""
+"Applies to 3.5mm, Bluetooth, USB and Type-C outputs (always capped at 100%)"
+msgstr "لمخارج 3.5mm وBluetooth وUSB وType-C (الحد الأقصى دائمًا 100%)"
+
+#: lib/prefs/audioPage.js:205
+msgid "When to Ring"
+msgstr "متى يرن الحاسوب"
+
+#: lib/prefs/audioPage.js:210
+msgid "Ring While the Screen Is Locked"
+msgstr "الرنين والشاشة مقفلة"
+
+#: lib/prefs/audioPage.js:211
+msgid ""
+"Only the sound is played. Callers and messages are displayed after unlocking"
+msgstr "يُشغَّل الصوت فقط. تظهر أسماء المتصلين والرسائل بعد فتح القفل"
+
+#: lib/prefs/audioPage.js:216
+msgid "Stay Silent in Do Not Disturb"
+msgstr "الصمت في وضع عدم الإزعاج"
+
+#: lib/prefs/audioPage.js:217
+msgid ""
+"Calls and alerts are still displayed. Rules that bypass Quiet Hours still "
+"play their sound"
+msgstr ""
+"تظل المكالمات والتنبيهات ظاهرة. القواعد التي تتجاوز ساعات الهدوء تُشغّل صوتها"
+
+#: lib/prefs/audioPage.js:222
+msgid "Stop Ringing After (seconds)"
+msgstr "إيقاف الرنين بعد (ثانية)"
+
+#: lib/prefs/audioPage.js:223
+msgid ""
+"Safety limit in case the phone disconnects and the end of a call is never "
+"reported"
+msgstr "حد أمان إذا انقطع اتصال الهاتف ولم يصل خبر انتهاء المكالمة"
+
+#: lib/prefs/audioPage.js:235
+msgid "Ringtone"
+msgstr "نغمة الرنين"
+
+#: lib/prefs/audioPage.js:238
+msgid "Ringtone File"
+msgstr "ملف نغمة الرنين"
+
+#: lib/prefs/audioPage.js:239 lib/prefs/ruleEditorDialog.js:414
+msgid "Choose…"
+msgstr "اختيار…"
+
+#: lib/prefs/audioPage.js:242
+msgid "Reset to system default ringtone"
+msgstr "الرجوع إلى نغمة النظام الافتراضية"
+
+#: lib/prefs/audioPage.js:260
+#, javascript-format
+msgid "System default (%s)"
+msgstr "افتراضي النظام (%s)"
+
+#: lib/prefs/audioPage.js:262
+msgid "No system ringtone found — please choose an audio file"
+msgstr "لا توجد نغمة رنين في النظام — اختر ملفًا صوتيًا"
+
+#: lib/prefs/audioPage.js:269
+msgid "Choose Ringtone File"
+msgstr "اختيار ملف نغمة الرنين"
+
+#: lib/prefs/audioPage.js:270 lib/prefs/ruleEditorDialog.js:349
+msgid "Audio files"
+msgstr "ملفات الصوت"
+
+#: lib/prefs/audioPage.js:285
+msgid "Pause Between Rings (ms)"
+msgstr "فترة الصمت بين الرنات (ms)"
+
+#: lib/prefs/audioPage.js:286
+msgid "Silence duration between ringtone repetitions"
+msgstr "مدة الصمت بين تكرارات نغمة الرنين"
+
+#: lib/prefs/diagnosticsPage.js:24
+msgid "Diagnostics"
+msgstr "التشخيص"
+
+#: lib/prefs/diagnosticsPage.js:29
+msgid "System Audio Tools"
+msgstr "أدوات الصوت في النظام"
+
+#: lib/prefs/diagnosticsPage.js:30
+msgid "Binaries checked dynamically at runtime."
+msgstr "تُفحص البرامج تلقائيًا أثناء التشغيل."
+
+#: lib/prefs/diagnosticsPage.js:34
+msgid "Not found (install pulseaudio-utils or libpulse)"
+msgstr "غير موجود (ثبّت pulseaudio-utils أو libpulse)"
+
+#: lib/prefs/diagnosticsPage.js:38
+msgid "Audio Player (pw-play / paplay)"
+msgstr "مشغّل الصوت (pw-play / paplay)"
+
+#: lib/prefs/diagnosticsPage.js:41
+msgid "Not found (install pipewire-bin or pulseaudio-utils)"
+msgstr "غير موجود (ثبّت pipewire-bin أو pulseaudio-utils)"
+
+#: lib/prefs/diagnosticsPage.js:47
+msgid "Resolved Ringtone"
+msgstr "نغمة الرنين المستخدمة"
+
+#: lib/prefs/diagnosticsPage.js:48
+msgid "None found — select a custom ringtone in the Audio tab"
+msgstr "لا توجد — اختر نغمة مخصصة من صفحة الصوت"
+
+#: lib/prefs/diagnosticsPage.js:54
+msgid "Detected Audio Outputs"
+msgstr "مخارج الصوت المكتشفة"
+
+#: lib/prefs/diagnosticsPage.js:55
+msgid "Discovered live via LC_ALL=C pactl list sinks."
+msgstr "تُكتشف مباشرة عبر LC_ALL=C pactl list sinks."
+
+#: lib/prefs/diagnosticsPage.js:59
+msgid "Refresh diagnostics"
+msgstr "تحديث التشخيص"
+
+#: lib/prefs/diagnosticsPage.js:67
+msgid "GSConnect Phones"
+msgstr "هواتف GSConnect"
+
+#: lib/prefs/diagnosticsPage.js:68
+msgid "Queried dynamically over session D-Bus."
+msgstr "يُستعلم عنها مباشرة عبر D-Bus."
+
+#: lib/prefs/diagnosticsPage.js:111
+msgid "No PipeWire / PulseAudio sinks detected"
+msgstr "لم يُكتشف أي مخرج صوت PipeWire / PulseAudio"
+
+#: lib/prefs/diagnosticsPage.js:112
+msgid "Check that pactl is installed and the user audio server is running"
+msgstr "تأكد من تثبيت pactl ومن أن خادم الصوت يعمل"
+
+#: lib/prefs/diagnosticsPage.js:121
+msgid "Laptop Speaker"
+msgstr "سماعة الحاسوب"
+
+#: lib/prefs/diagnosticsPage.js:123
+msgid "default port"
+msgstr "المنفذ الافتراضي"
+
+#: lib/prefs/diagnosticsPage.js:124
+msgid "Not detected"
+msgstr "غير مكتشفة"
+
+#: lib/prefs/diagnosticsPage.js:128
+msgid "3.5mm Wired Headphones"
+msgstr "سماعات رأس سلكية 3.5mm"
+
+#: lib/prefs/diagnosticsPage.js:130
+#, javascript-format
+msgid "Connected (%s)"
+msgstr "متصل (%s)"
+
+#: lib/prefs/diagnosticsPage.js:131
+msgid "Not plugged in"
+msgstr "غير موصولة"
+
+#: lib/prefs/diagnosticsPage.js:138
+msgid "External Devices (Bluetooth / USB / Type-C)"
+msgstr "الأجهزة الخارجية (Bluetooth / USB / Type-C)"
+
+#: lib/prefs/diagnosticsPage.js:139
+msgid "None currently connected"
+msgstr "لا يوجد جهاز متصل حاليًا"
+
+#: lib/prefs/diagnosticsPage.js:158
+msgid "No GSConnect devices found"
+msgstr "لم يُعثر على أجهزة GSConnect"
+
+#: lib/prefs/diagnosticsPage.js:159
+msgid ""
+"Ensure the GSConnect extension is enabled and at least one phone is paired"
+msgstr "تأكد من تفعيل إضافة GSConnect ومن اقتران هاتف واحد على الأقل"
+
+#: lib/prefs/diagnosticsPage.js:167
+#, javascript-format
+msgid "Connected • ID: %s"
+msgstr "متصل • المعرّف: %s"
+
+#: lib/prefs/diagnosticsPage.js:168
+#, javascript-format
+msgid "Disconnected • ID: %s"
+msgstr "غير متصل • المعرّف: %s"
+
+#: lib/prefs/generalPage.js:23
+msgid "General"
+msgstr "عام"
+
+#: lib/prefs/generalPage.js:28
+msgid "Call Monitoring"
+msgstr "مراقبة المكالمات"
+
+#: lib/prefs/generalPage.js:29
+msgid "Controls whether incoming GSConnect calls open the overlay."
+msgstr "تحدد ما إذا كانت مكالمات GSConnect الواردة تفتح نافذة المكالمة."
+
+#: lib/prefs/generalPage.js:35
+msgid ""
+"Persists across logins and reboots; can also be toggled from the top bar"
+msgstr "يبقى الاختيار بعد إعادة التشغيل، ويمكن تغييره من الشريط العلوي أيضًا"
+
+#: lib/prefs/generalPage.js:40
+msgid "Fallback to Freedesktop Notifications"
+msgstr "دعم إشعارات Freedesktop أيضًا"
+
+#: lib/prefs/generalPage.js:41
+msgid "Also detect incoming calls sent over org.freedesktop.Notifications"
+msgstr ""
+"اكتشاف المكالمات الواردة المرسلة عبر org.freedesktop.Notifications كذلك"
+
+#: lib/prefs/generalPage.js:46
+msgid "Call Overlay Window"
+msgstr "نافذة المكالمة"
+
+#: lib/prefs/generalPage.js:47
+msgid "Display and interaction defaults when a phone rings."
+msgstr "طريقة العرض والتفاعل الافتراضية عندما يرن الهاتف."
+
+#: lib/prefs/generalPage.js:52
+msgid "Incoming Call Display Style"
+msgstr "طريقة عرض المكالمة الواردة"
+
+#: lib/prefs/generalPage.js:59
+msgid "Open Full-Screen"
+msgstr "الفتح بملء الشاشة"
+
+#: lib/prefs/generalPage.js:60
+msgid ""
+"Off by default (opens centered Windowed). Click the overlay and press F11 to "
+"toggle full-screen"
+msgstr ""
+"معطّل افتراضيًا (تفتح نافذة وسط الشاشة). انقر على النافذة واضغط F11 لتبديل ملء "
+"الشاشة"
+
+#: lib/prefs/generalPage.js:65
+msgid "Display Monitor"
+msgstr "شاشة العرض"
+
+#: lib/prefs/generalPage.js:72
+msgid "Auto-Close When Call Ends"
+msgstr "الإغلاق التلقائي عند انتهاء المكالمة"
+
+#: lib/prefs/generalPage.js:73
+msgid ""
+"Close the overlay automatically when GSConnect removes the ringing "
+"notification"
+msgstr "إغلاق النافذة تلقائيًا عندما يزيل GSConnect إشعار الرنين"
+
+#: lib/prefs/generalPage.js:78
+msgid "Show \"Mute Phone + Laptop\" Button"
+msgstr "إظهار زر \"كتم الهاتف + الحاسوب\""
+
+#: lib/prefs/generalPage.js:79
+msgid ""
+"Displayed only when GSConnect provides the muteCall action for that call"
+msgstr "يظهر فقط عندما يوفر GSConnect الإجراء muteCall لهذه المكالمة"
+
+#: lib/prefs/generalPage.js:84
+msgid "Global Shortcuts"
+msgstr "اختصارات عامة"
+
+#: lib/prefs/generalPage.js:85
+msgid ""
+"Work in every application, but only while something is ringing or displayed. "
+"The rest of the time the keys keep their usual function."
+msgstr ""
+"تعمل من أي تطبيق، لكن فقط أثناء الرنين أو أثناء عرض تنبيه. وفي بقية الوقت "
+"تحتفظ المفاتيح بوظيفتها المعتادة."
+
+#: lib/prefs/generalPage.js:91
+msgid "Close and Stop Ringing"
+msgstr "الإغلاق وإيقاف الرنين"
+
+#: lib/prefs/generalPage.js:98
+msgid "Mute or Unmute the Laptop Ring"
+msgstr "كتم رنين الحاسوب أو إلغاء كتمه"
+
+#: lib/prefs/generalPage.js:104
+msgid "Troubleshooting"
+msgstr "استكشاف المشكلات"
+
+#: lib/prefs/generalPage.js:109
+msgid "Verbose Debug Logging"
+msgstr "سجل تشخيص مفصّل"
+
+#: lib/prefs/generalPage.js:110
+msgid ""
+"Log notification parsing and audio routing details to the GNOME Shell journal"
+msgstr "تسجيل تفاصيل تحليل الإشعارات وتوجيه الصوت في سجل GNOME Shell"
+
+#: lib/prefs/historyPage.js:31
+msgid "All calls"
+msgstr "كل المكالمات"
+
+#: lib/prefs/historyPage.js:32 lib/prefs/historyPage.js:498
+msgid "Answered"
+msgstr "تم الرد"
+
+#: lib/prefs/historyPage.js:33 lib/prefs/historyPage.js:502
+msgid "Missed / Unanswered"
+msgstr "فائتة / بلا رد"
+
+#: lib/prefs/historyPage.js:34 lib/prefs/historyPage.js:500
+msgid "Outgoing"
+msgstr "صادرة"
+
+#: lib/prefs/historyPage.js:59
+msgid "History"
+msgstr "السجل"
+
+#: lib/prefs/historyPage.js:108
+msgid "Calls"
+msgstr "المكالمات"
+
+#: lib/prefs/historyPage.js:113
+msgid "Messages & Alerts"
+msgstr "الرسائل والتنبيهات"
+
+#: lib/prefs/historyPage.js:171
+msgid "Call history cleared"
+msgstr "تم مسح سجل المكالمات"
+
+#: lib/prefs/historyPage.js:230
+msgid "Call History Recording"
+msgstr "تسجيل المكالمات"
+
+#: lib/prefs/historyPage.js:231
+msgid ""
+"Disabled by default for privacy. Stored locally on your device only — test "
+"calls are never logged."
+msgstr ""
+"معطّل افتراضيًا حفاظًا على الخصوصية. يُحفظ على جهازك فقط — ولا تُسجَّل المكالمات "
+"التجريبية أبدًا."
+
+#: lib/prefs/historyPage.js:237
+msgid "Save Call History"
+msgstr "حفظ سجل المكالمات"
+
+#: lib/prefs/historyPage.js:238
+msgid "Record caller name, answered status, ring duration and talk duration"
+msgstr "حفظ اسم المتصل وحالة الرد ومدة الرنين ومدة المكالمة"
+
+#: lib/prefs/historyPage.js:244
+msgid "Include Outgoing Calls"
+msgstr "تضمين المكالمات الصادرة"
+
+#: lib/prefs/historyPage.js:245
+msgid "Also log calls placed from your phone when detected via GSConnect"
+msgstr "تسجيل المكالمات الصادرة من هاتفك أيضًا عند اكتشافها عبر GSConnect"
+
+#: lib/prefs/historyPage.js:251
+msgid "Keep Unlimited History"
+msgstr "الاحتفاظ بسجل غير محدود"
+
+#: lib/prefs/historyPage.js:252 lib/prefs/messageHistorySection.js:180
+#, javascript-format
+msgid "Older entries are only removed beyond %s"
+msgstr "لا تُحذف السجلات الأقدم إلا بعد تجاوز %s"
+
+#: lib/prefs/historyPage.js:258
+msgid "Maximum Calls to Keep"
+msgstr "الحد الأقصى للمكالمات المحفوظة"
+
+#: lib/prefs/historyPage.js:259
+msgid "Oldest calls are removed automatically once this limit is reached"
+msgstr "تُحذف أقدم المكالمات تلقائيًا عند بلوغ هذا الحد"
+
+#: lib/prefs/historyPage.js:297
+msgid "Recorded Calls"
+msgstr "المكالمات المسجّلة"
+
+#: lib/prefs/historyPage.js:298
+msgid "Search, inspect or export your saved call log."
+msgstr "ابحث في سجل المكالمات المحفوظ أو راجعه أو صدّره."
+
+#: lib/prefs/historyPage.js:301 lib/prefs/messageHistorySection.js:314
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+#: lib/prefs/historyPage.js:302 lib/prefs/messageHistorySection.js:315
+#: lib/prefs/rulesPage.js:57
+msgid "Export JSON"
+msgstr "تصدير JSON"
+
+#: lib/prefs/historyPage.js:303 lib/prefs/historyPage.js:373
+#: lib/prefs/messageHistorySection.js:316
+#: lib/prefs/messageHistorySection.js:387
+msgid "Clear All"
+msgstr "مسح الكل"
+
+#: lib/prefs/historyPage.js:316 lib/prefs/messageHistorySection.js:329
+msgid "Summary"
+msgstr "الملخص"
+
+#: lib/prefs/historyPage.js:317 lib/prefs/historyPage.js:398
+#: lib/prefs/historyPage.js:508
+msgid "No calls recorded yet"
+msgstr "لم تُسجَّل أي مكالمات بعد"
+
+#: lib/prefs/historyPage.js:323
+msgid "Search caller, details or phone"
+msgstr "البحث بالمتصل أو التفاصيل أو الهاتف"
+
+#: lib/prefs/historyPage.js:328
+msgid "Filter by Call Status"
+msgstr "التصفية حسب حالة المكالمة"
+
+#: lib/prefs/historyPage.js:345
+msgid "Export Call History (CSV)"
+msgstr "تصدير سجل المكالمات (CSV)"
+
+#: lib/prefs/historyPage.js:347 lib/prefs/messageHistorySection.js:361
+msgid "CSV spreadsheets"
+msgstr "جداول CSV"
+
+#: lib/prefs/historyPage.js:349 lib/prefs/historyPage.js:362
+msgid "Exported call history successfully"
+msgstr "تم تصدير سجل المكالمات بنجاح"
+
+#: lib/prefs/historyPage.js:358
+msgid "Export Call History (JSON)"
+msgstr "تصدير سجل المكالمات (JSON)"
+
+#: lib/prefs/historyPage.js:360 lib/prefs/messageHistorySection.js:374
+#: lib/prefs/rulesPage.js:72 lib/prefs/rulesPage.js:93
+msgid "JSON files"
+msgstr "ملفات JSON"
+
+#: lib/prefs/historyPage.js:371
+msgid "Clear Call History?"
+msgstr "مسح سجل المكالمات؟"
+
+#: lib/prefs/historyPage.js:372
+#, javascript-format
+msgid "This will permanently delete all %s recorded call(s) from this device."
+msgstr "سيؤدي هذا إلى حذف كل المكالمات المسجّلة (%s) نهائيًا من هذا الجهاز."
+
+#: lib/prefs/historyPage.js:399
+msgid "No matching calls"
+msgstr "لا توجد مكالمات مطابقة"
+
+#: lib/prefs/historyPage.js:401
+msgid ""
+"Enable \"Save Call History\" above to begin logging incoming and outgoing "
+"calls."
+msgstr "فعّل \"حفظ سجل المكالمات\" أعلاه لبدء تسجيل المكالمات الواردة والصادرة."
+
+#: lib/prefs/historyPage.js:402
+msgid ""
+"Calls detected via GSConnect will appear here with ring and talk durations."
+msgstr ""
+"ستظهر هنا المكالمات المكتشفة عبر GSConnect مع مدة الرنين ومدة المكالمة."
+
+#: lib/prefs/historyPage.js:422 lib/prefs/messageHistorySection.js:446
+#, javascript-format
+msgid "Show more (%s remaining)"
+msgstr "عرض المزيد (%s متبقية)"
+
+#: lib/prefs/historyPage.js:425 lib/prefs/messageHistorySection.js:449
+msgid "Load More"
+msgstr "تحميل المزيد"
+
+#: lib/prefs/historyPage.js:452 lib/prefs/messageHistorySection.js:493
+msgid "Remove this entry"
+msgstr "إزالة هذا السجل"
+
+#: lib/prefs/historyPage.js:482 lib/prefs/historyPage.js:487
+#, javascript-format
+msgid "Rang %s"
+msgstr "رنّ %s"
+
+#: lib/prefs/historyPage.js:483 lib/prefs/historyPage.js:485
+#, javascript-format
+msgid "Talked %s"
+msgstr "مدة المكالمة %s"
+
+#: lib/prefs/historyPage.js:489
+msgid "Muted on laptop"
+msgstr "كُتمت على الحاسوب"
+
+#: lib/prefs/historyPage.js:511 lib/prefs/messageHistorySection.js:505
+#, javascript-format
+msgid "Total: %s"
+msgstr "الإجمالي: %s"
+
+#: lib/prefs/historyPage.js:512
+#, javascript-format
+msgid "Answered: %s"
+msgstr "تم الرد: %s"
+
+#: lib/prefs/historyPage.js:513
+#, javascript-format
+msgid "Missed: %s"
+msgstr "فائتة: %s"
+
+#: lib/prefs/historyPage.js:516
+#, javascript-format
+msgid "Outgoing: %s"
+msgstr "صادرة: %s"
+
+#: lib/prefs/historyPage.js:518
+#, javascript-format
+msgid "Talk time: %s"
+msgstr "مدة التحدث: %s"
+
+#: lib/prefs/messageHistorySection.js:34
+msgid "Matched Alert Rules only (e.g. MacroDroid / VIP rules)"
+msgstr "قواعد التنبيه المطابقة فقط (مثل قواعد MacroDroid / VIP)"
+
+#: lib/prefs/messageHistorySection.js:35
+msgid "Selected Android Apps (choose WhatsApp, MacroDroid, SMS, etc.)"
+msgstr "تطبيقات Android محددة (اختر WhatsApp أو MacroDroid أو SMS وغيرها)"
+
+#: lib/prefs/messageHistorySection.js:36
+msgid "All Mirrored Phone Notifications"
+msgstr "كل إشعارات الهاتف"
+
+#: lib/prefs/messageHistorySection.js:95
+msgid "Message history cleared"
+msgstr "تم مسح سجل الرسائل"
+
+#: lib/prefs/messageHistorySection.js:155
+msgid "Phone Messages and Alerts History"
+msgstr "سجل رسائل الهاتف وتنبيهاته"
+
+#: lib/prefs/messageHistorySection.js:156
+msgid ""
+"Disabled by default for privacy. Choose whether to save notifications from "
+"matched alert rules, specific apps (e.g. WhatsApp, MacroDroid), or all phone "
+"apps."
+msgstr ""
+"معطّل افتراضيًا حفاظًا على الخصوصية. اختر حفظ إشعارات قواعد التنبيه المطابقة، "
+"أو تطبيقات محددة (مثل WhatsApp وMacroDroid)، أو كل تطبيقات الهاتف."
+
+#: lib/prefs/messageHistorySection.js:162
+msgid "Save Phone Message & Alert History"
+msgstr "حفظ سجل رسائل الهاتف وتنبيهاته"
+
+#: lib/prefs/messageHistorySection.js:163
+msgid "Store mirrored Android notifications locally on your device"
+msgstr "حفظ إشعارات Android محليًا على جهازك"
+
+#: lib/prefs/messageHistorySection.js:169
+msgid "Notifications to Record"
+msgstr "الإشعارات المراد تسجيلها"
+
+#: lib/prefs/messageHistorySection.js:179
+msgid "Keep Unlimited Message History"
+msgstr "الاحتفاظ بسجل رسائل غير محدود"
+
+#: lib/prefs/messageHistorySection.js:186
+msgid "Maximum Messages to Keep"
+msgstr "الحد الأقصى للرسائل المحفوظة"
+
+#: lib/prefs/messageHistorySection.js:187
+msgid "Oldest messages are removed automatically once this limit is reached"
+msgstr "تُحذف أقدم الرسائل تلقائيًا عند بلوغ هذا الحد"
+
+#: lib/prefs/messageHistorySection.js:225
+msgid "Selected Android Apps"
+msgstr "تطبيقات Android المحددة"
+
+#: lib/prefs/messageHistorySection.js:226
+msgid "Pick apps like WhatsApp or MacroDroid, or type extra package IDs below"
+msgstr ""
+"اختر تطبيقات مثل WhatsApp أو MacroDroid، أو اكتب معرّفات حزم إضافية أدناه"
+
+#: lib/prefs/messageHistorySection.js:253
+msgid "Extra Package IDs (comma-separated)"
+msgstr "معرّفات حزم إضافية (تفصل بينها فاصلة)"
+
+#: lib/prefs/messageHistorySection.js:288
+#, javascript-format
+msgid "%s app(s) selected"
+msgstr "عدد التطبيقات المحددة: %s"
+
+#: lib/prefs/messageHistorySection.js:289
+msgid "No apps selected yet — expand to pick WhatsApp, MacroDroid, SMS, etc."
+msgstr ""
+"لم تُحدَّد أي تطبيقات بعد — وسّع القائمة لاختيار WhatsApp أو MacroDroid أو SMS "
+"وغيرها"
+
+#: lib/prefs/messageHistorySection.js:310
+msgid "Recorded Messages and Alerts"
+msgstr "الرسائل والتنبيهات المسجّلة"
+
+#: lib/prefs/messageHistorySection.js:311
+msgid "Search, filter by app, or export saved notifications."
+msgstr "ابحث في الإشعارات المحفوظة أو صفّها حسب التطبيق أو صدّرها."
+
+#: lib/prefs/messageHistorySection.js:330
+#: lib/prefs/messageHistorySection.js:425
+#: lib/prefs/messageHistorySection.js:503
+msgid "No messages recorded yet"
+msgstr "لم تُسجَّل أي رسائل بعد"
+
+#: lib/prefs/messageHistorySection.js:336
+msgid "Search sender, app, rule or text"
+msgstr "البحث بالمرسل أو التطبيق أو القاعدة أو النص"
+
+#: lib/prefs/messageHistorySection.js:340
+#: lib/prefs/messageHistorySection.js:342
+#: lib/prefs/messageHistorySection.js:406
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+#: lib/prefs/messageHistorySection.js:342
+msgid "Filter by App"
+msgstr "التصفية حسب التطبيق"
+
+#: lib/prefs/messageHistorySection.js:359
+msgid "Export Message History (CSV)"
+msgstr "تصدير سجل الرسائل (CSV)"
+
+#: lib/prefs/messageHistorySection.js:363
+#: lib/prefs/messageHistorySection.js:376
+msgid "Exported message history successfully"
+msgstr "تم تصدير سجل الرسائل بنجاح"
+
+#: lib/prefs/messageHistorySection.js:372
+msgid "Export Message History (JSON)"
+msgstr "تصدير سجل الرسائل (JSON)"
+
+#: lib/prefs/messageHistorySection.js:385
+msgid "Clear Message History?"
+msgstr "مسح سجل الرسائل؟"
+
+#: lib/prefs/messageHistorySection.js:386
+#, javascript-format
+msgid ""
+"This will permanently delete all %s recorded message(s) from this device."
+msgstr "سيؤدي هذا إلى حذف كل الرسائل المسجّلة (%s) نهائيًا من هذا الجهاز."
+
+#: lib/prefs/messageHistorySection.js:425
+msgid "No matching messages"
+msgstr "لا توجد رسائل مطابقة"
+
+#: lib/prefs/messageHistorySection.js:427
+msgid ""
+"Enable \"Save Phone Message & Alert History\" above to start logging "
+"selected Android apps."
+msgstr ""
+"فعّل \"حفظ سجل رسائل الهاتف وتنبيهاته\" أعلاه لبدء تسجيل تطبيقات Android "
+"المحددة."
+
+#: lib/prefs/messageHistorySection.js:428
+msgid ""
+"Matching Android notifications received through GSConnect will appear here."
+msgstr "ستظهر هنا إشعارات Android المطابقة التي تصل عبر GSConnect."
+
+#: lib/prefs/messageHistorySection.js:469
+#, javascript-format
+msgid "Rule: %s"
+msgstr "القاعدة: %s"
+
+#: lib/prefs/messageHistorySection.js:506
+#, javascript-format
+msgid "Apps: %s"
+msgstr "التطبيقات: %s"
+
+#: lib/prefs/messageHistorySection.js:509
+#, javascript-format
+msgid "Rule alerts: %s"
+msgstr "تنبيهات القواعد: %s"
+
+#: lib/prefs/quietHoursGroup.js:22
+msgid ""
+"Show visual overlays and banners silently during your scheduled quiet "
+"window. Emergency rules can bypass Quiet Hours."
+msgstr ""
+"عرض النوافذ والأشرطة بصمت خلال وقت الهدوء المحدد. يمكن لقواعد الطوارئ تجاوز "
+"ساعات الهدوء."
+
+#: lib/prefs/quietHoursGroup.js:28
+msgid "Enable Quiet Hours"
+msgstr "تفعيل ساعات الهدوء"
+
+#: lib/prefs/quietHoursGroup.js:29
+msgid ""
+"Suppress laptop ringtones automatically during the scheduled time window"
+msgstr "كتم نغمات الرنين على الحاسوب تلقائيًا خلال الوقت المحدد"
+
+#: lib/prefs/quietHoursGroup.js:34
+msgid "Different Times for Each Day"
+msgstr "أوقات مختلفة لكل يوم"
+
+#: lib/prefs/quietHoursGroup.js:35
+msgid "A night counts for the day it starts on"
+msgstr "تُحسب الليلة على اليوم الذي تبدأ فيه"
+
+#: lib/prefs/quietHoursGroup.js:38 lib/prefs/quietHoursGroup.js:114
+msgid "Start Time"
+msgstr "وقت البدء"
+
+#: lib/prefs/quietHoursGroup.js:39
+msgid "24-hour local time (supports overnight schedules like 23:00 to 07:00)"
+msgstr ""
+"التوقيت المحلي بنظام 24 ساعة (يدعم الفترات الليلية مثل 23:00 إلى 07:00)"
+
+#: lib/prefs/quietHoursGroup.js:47 lib/prefs/quietHoursGroup.js:120
+msgid "End Time"
+msgstr "وقت الانتهاء"
+
+#: lib/prefs/quietHoursGroup.js:48
+msgid "Ringtones resume automatically at this time"
+msgstr "يعود الرنين تلقائيًا في هذا الوقت"
+
+#: lib/prefs/quietHoursGroup.js:60
+msgid "Also Silence Custom App Alerts"
+msgstr "كتم تنبيهات التطبيقات المخصصة أيضًا"
+
+#: lib/prefs/quietHoursGroup.js:61
+msgid ""
+"Individual rules with \"Bypass Quiet Hours\" enabled will still play sound"
+msgstr "القواعد المفعّل فيها \"تجاوز ساعات الهدوء\" ستظل تُشغّل الصوت"
+
+#: lib/prefs/quietHoursGroup.js:63
+msgid "Quiet Hours Status"
+msgstr "حالة ساعات الهدوء"
+
+#: lib/prefs/quietHoursGroup.js:94
+msgid "Disabled"
+msgstr "معطّلة"
+
+#: lib/prefs/quietHoursGroup.js:98
+#, javascript-format
+msgid "Active right now (%s) — ringtones muted"
+msgstr "مفعّلة الآن (%s) — الرنين مكتوم"
+
+#: lib/prefs/quietHoursGroup.js:100
+msgid "Scheduled separately for each day"
+msgstr "مجدولة لكل يوم على حدة"
+
+#: lib/prefs/quietHoursGroup.js:101
+#, javascript-format
+msgid "Scheduled for %s"
+msgstr "مجدولة في %s"
+
+#: lib/prefs/quietHoursGroup.js:139
+msgid "No Quiet Hours"
+msgstr "بلا ساعات هدوء"
+
+#: lib/prefs/rowFactory.js:311 lib/prefs/ruleEditorDialog.js:73
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: lib/prefs/rowFactory.js:352 lib/prefs/rulesPage.js:83
+#, javascript-format
+msgid "Export failed: %s"
+msgstr "فشل التصدير: %s"
+
+#: lib/prefs/ruleEditorDialog.js:65
+#, javascript-format
+msgid "Edit Rule: %s"
+msgstr "تعديل القاعدة: %s"
+
+#: lib/prefs/ruleEditorDialog.js:65
+msgid "New Phone Alert Rule"
+msgstr "قاعدة تنبيه جديدة"
+
+#: lib/prefs/ruleEditorDialog.js:74
+msgid "Save and Test"
+msgstr "حفظ وتجربة"
+
+#: lib/prefs/ruleEditorDialog.js:75
+msgid "Save"
+msgstr "حفظ"
+
+#: lib/prefs/ruleEditorDialog.js:151
+msgid "Android App and Matching"
+msgstr "تطبيق Android والمطابقة"
+
+#: lib/prefs/ruleEditorDialog.js:152
+msgid ""
+"Pick a common app or select from recent phone notifications. Separate "
+"multiple contacts or keywords with commas."
+msgstr ""
+"اختر تطبيقًا شائعًا أو من إشعارات الهاتف الأخيرة. افصل بين جهات الاتصال أو "
+"الكلمات بفاصلة."
+
+#: lib/prefs/ruleEditorDialog.js:156
+msgid "Rule Name (e.g. Network Alert, VIP WhatsApp)"
+msgstr "اسم القاعدة (مثل تنبيه الشبكة، WhatsApp VIP)"
+
+#: lib/prefs/ruleEditorDialog.js:161
+msgid "Quick App Preset"
+msgstr "تطبيقات جاهزة"
+
+#: lib/prefs/ruleEditorDialog.js:163
+msgid "— Choose a common Android app —"
+msgstr "— اختر تطبيق Android شائعًا —"
+
+#: lib/prefs/ruleEditorDialog.js:169
+msgid "Android App Package ID (e.g. com.arlosoft.macrodroid, com.whatsapp)"
+msgstr "معرّف حزمة تطبيق Android (مثل com.arlosoft.macrodroid أو com.whatsapp)"
+
+#: lib/prefs/ruleEditorDialog.js:186
+msgid "— Select a recent phone app —"
+msgstr "— اختر تطبيقًا حديثًا من الهاتف —"
+
+#: lib/prefs/ruleEditorDialog.js:187
+msgid "— No phone notifications received yet —"
+msgstr "— لم تصل إشعارات من الهاتف بعد —"
+
+#: lib/prefs/ruleEditorDialog.js:191
+msgid "Pick from Recent Phone Notifications"
+msgstr "الاختيار من إشعارات الهاتف الأخيرة"
+
+#: lib/prefs/ruleEditorDialog.js:206
+msgid "Search Keywords In"
+msgstr "البحث عن الكلمات في"
+
+#: lib/prefs/ruleEditorDialog.js:208
+msgid ""
+"Include Contacts / Keywords (e.g. Contact 1, Network Lost — empty = all from "
+"app)"
+msgstr ""
+"تضمين جهات اتصال / كلمات (مثل Contact 1, Network Lost — فارغ = كل إشعارات "
+"التطبيق)"
+
+#: lib/prefs/ruleEditorDialog.js:212
+msgid "Exclude Keywords (always ignored, e.g. Airplane Mode)"
+msgstr "استبعاد كلمات (تُتجاهل دائمًا، مثل Airplane Mode)"
+
+#: lib/prefs/ruleEditorDialog.js:217
+msgid "Match Whole Words Only"
+msgstr "مطابقة الكلمات الكاملة فقط"
+
+#: lib/prefs/ruleEditorDialog.js:218
+msgid "\"Ali\" does not match \"Khalid\". Turn off to find parts of words too"
+msgstr ""
+"كلمة \"علي\" لا تطابق \"السلام عليكم\". أوقِف الخيار للبحث داخل الكلمات أيضًا"
+
+#: lib/prefs/ruleEditorDialog.js:223
+msgid "Alert Again for the Same Text"
+msgstr "التنبيه مجددًا للنص نفسه"
+
+#: lib/prefs/ruleEditorDialog.js:224
+msgid "For apps that send identical text for every new event, like MacroDroid"
+msgstr "للتطبيقات التي ترسل نصًا متطابقًا مع كل حدث جديد، مثل MacroDroid"
+
+#: lib/prefs/ruleEditorDialog.js:242
+msgid "Add an Android App Package ID or Include Keywords to save"
+msgstr "أضف معرّف حزمة تطبيق Android أو كلمات للتضمين حتى تتمكن من الحفظ"
+
+#: lib/prefs/ruleEditorDialog.js:243
+msgid "Prevents this rule from matching every notification on your phone"
+msgstr "يمنع هذا القاعدة من مطابقة كل إشعارات هاتفك"
+
+#: lib/prefs/ruleEditorDialog.js:266
+msgid "Display Style and Visuals"
+msgstr "طريقة العرض والشكل"
+
+#: lib/prefs/ruleEditorDialog.js:269
+msgid "Display Style"
+msgstr "طريقة العرض"
+
+#: lib/prefs/ruleEditorDialog.js:274
+msgid "Custom Logo / Icon"
+msgstr "شعار / أيقونة مخصصة"
+
+#: lib/prefs/ruleEditorDialog.js:275
+msgid "Default icon"
+msgstr "الأيقونة الافتراضية"
+
+#: lib/prefs/ruleEditorDialog.js:276
+msgid "Choose Alert Logo"
+msgstr "اختيار شعار التنبيه"
+
+#: lib/prefs/ruleEditorDialog.js:285
+msgid "Custom Background Color"
+msgstr "لون خلفية مخصص"
+
+#: lib/prefs/ruleEditorDialog.js:292
+msgid "Custom Accent Color"
+msgstr "لون تمييز مخصص"
+
+#: lib/prefs/ruleEditorDialog.js:304
+msgid "Sound and Timing"
+msgstr "الصوت والتوقيت"
+
+#: lib/prefs/ruleEditorDialog.js:307
+msgid "Sound Mode"
+msgstr "وضع الصوت"
+
+#: lib/prefs/ruleEditorDialog.js:309
+msgid "Repeat Count"
+msgstr "عدد مرات التكرار"
+
+#: lib/prefs/ruleEditorDialog.js:310
+msgid "Used when Sound Mode is \"Repeat sound N times\""
+msgstr "يُستخدم عندما يكون وضع الصوت \"تكرار الصوت عددًا محددًا من المرات\""
+
+#: lib/prefs/ruleEditorDialog.js:317
+msgid "Use Custom Volume for This Rule"
+msgstr "مستوى صوت مخصص لهذه القاعدة"
+
+#: lib/prefs/ruleEditorDialog.js:319
+#, no-javascript-format
+msgid ""
+"Override the global ring volume (e.g. 120% for emergency alerts or 35% for "
+"VIP chats)"
+msgstr ""
+"بديل لمستوى الرنين العام (مثل 120% لتنبيهات الطوارئ أو 35% لمحادثات VIP)"
+
+#: lib/prefs/ruleEditorDialog.js:323
+msgid "Rule Ring Volume (%)"
+msgstr "مستوى رنين القاعدة (%)"
+
+#: lib/prefs/ruleEditorDialog.js:325
+msgid ""
+"Up to 200% on laptop speakers (external headphones remain capped at 100%)"
+msgstr "حتى 200% على سماعات الحاسوب (تبقى سماعات الرأس بحد أقصى 100%)"
+
+#: lib/prefs/ruleEditorDialog.js:326
+msgid "Up to 100% (enable Volume Boost in Audio settings to allow up to 200%)"
+msgstr "حتى 100% (فعّل رفع الصوت من صفحة الصوت للسماح حتى 200%)"
+
+#: lib/prefs/ruleEditorDialog.js:337
+msgid "Bypass Quiet Hours (Emergency)"
+msgstr "تجاوز ساعات الهدوء (للطوارئ)"
+
+#: lib/prefs/ruleEditorDialog.js:338
+msgid ""
+"Still play alert sound for this rule during Quiet Hours and Do Not Disturb"
+msgstr "تشغيل صوت هذه القاعدة حتى خلال ساعات الهدوء وعدم الإزعاج"
+
+#: lib/prefs/ruleEditorDialog.js:346
+msgid "Custom Sound File"
+msgstr "ملف صوت مخصص"
+
+#: lib/prefs/ruleEditorDialog.js:347
+msgid "Use default ringtone from Audio settings"
+msgstr "استخدام نغمة الرنين الافتراضية من صفحة الصوت"
+
+#: lib/prefs/ruleEditorDialog.js:348
+msgid "Choose Alert Sound"
+msgstr "اختيار صوت التنبيه"
+
+#: lib/prefs/ruleEditorDialog.js:357
+msgid "Play once with the volume of this rule"
+msgstr "التشغيل مرة واحدة بمستوى صوت هذه القاعدة"
+
+#: lib/prefs/ruleEditorDialog.js:381
+msgid "Auto-Dismiss After (seconds)"
+msgstr "الإغلاق التلقائي بعد (ثانية)"
+
+#: lib/prefs/ruleEditorDialog.js:382
+msgid "0 = stay pinned until manually closed"
+msgstr "0 = يبقى مثبّتًا حتى إغلاقه يدويًا"
+
+#: lib/prefs/ruleEditorDialog.js:387
+msgid "Anti-Spam Cooldown (seconds)"
+msgstr "مهلة منع التكرار (ثانية)"
+
+#: lib/prefs/ruleEditorDialog.js:388
+msgid ""
+"After an alert, the next one of this rule waits this long and then shows the "
+"latest text"
+msgstr ""
+"بعد كل تنبيه، ينتظر التنبيه التالي لهذه القاعدة هذه المدة ثم يعرض أحدث نص"
+
+#: lib/prefs/ruleEditorDialog.js:456
+msgid "Inherit global Appearance color"
+msgstr "استخدام اللون العام من صفحة المظهر"
+
+#: lib/prefs/ruleEditorDialog.js:464
+msgid "Inherited from Appearance theme"
+msgstr "مأخوذ من صفحة المظهر"
+
+#: lib/prefs/rulesPage.js:34
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#: lib/prefs/rulesPage.js:53
+msgid "Custom Phone App Alerts (GSConnect)"
+msgstr "تنبيهات تطبيقات الهاتف (GSConnect)"
+
+#: lib/prefs/rulesPage.js:54
+msgid ""
+"Trigger a pinned banner or full overlay with sound for selected Android "
+"apps. Real phone calls always take priority."
+msgstr ""
+"إظهار شريط مثبّت أو نافذة كاملة مع صوت لتطبيقات Android محددة. للمكالمات "
+"الحقيقية الأولوية دائمًا."
+
+#: lib/prefs/rulesPage.js:58
+msgid "Import JSON"
+msgstr "استيراد JSON"
+
+#: lib/prefs/rulesPage.js:70
+msgid "Export Custom Alert Rules"
+msgstr "تصدير قواعد التنبيه المخصصة"
+
+#: lib/prefs/rulesPage.js:80
+msgid "Exported rules successfully"
+msgstr "تم تصدير القواعد بنجاح"
+
+#: lib/prefs/rulesPage.js:92
+msgid "Import Custom Alert Rules"
+msgstr "استيراد قواعد التنبيه المخصصة"
+
+#: lib/prefs/rulesPage.js:103
+#, javascript-format
+msgid "Imported %s rule(s)"
+msgstr "عدد القواعد المستوردة: %s"
+
+#: lib/prefs/rulesPage.js:106
+#, javascript-format
+msgid "Import failed: %s"
+msgstr "فشل الاستيراد: %s"
+
+#: lib/prefs/rulesPage.js:115
+msgid "Enable Custom Phone App Alerts"
+msgstr "تفعيل التنبيهات المخصصة لتطبيقات الهاتف"
+
+#: lib/prefs/rulesPage.js:116
+msgid "Watch mirrored Android app notifications received through GSConnect"
+msgstr "مراقبة إشعارات تطبيقات Android التي تصل عبر GSConnect"
+
+#: lib/prefs/rulesPage.js:126
+msgid "How to Add an Android App (Quick Examples)"
+msgstr "كيفية إضافة تطبيق Android (أمثلة سريعة)"
+
+#: lib/prefs/rulesPage.js:127
+msgid ""
+"Tap to see examples for MacroDroid, WhatsApp VIP contacts, and finding any "
+"App ID"
+msgstr ""
+"انقر لعرض أمثلة عن MacroDroid وجهات اتصال WhatsApp المهمة وطريقة معرفة معرّف "
+"أي تطبيق"
+
+#: lib/prefs/rulesPage.js:133
+msgid "Example 1: MacroDroid (Network / Wi-Fi only, ignore Airplane Mode)"
+msgstr "مثال 1: MacroDroid (الشبكة / Wi-Fi فقط، مع تجاهل وضع الطيران)"
+
+#: lib/prefs/rulesPage.js:134
+msgid ""
+"Quick App Preset: MacroDroid (com.arlosoft.macrodroid)  •  Include: Network "
+"Lost, Wi-Fi Off  •  Exclude: Airplane Mode"
+msgstr ""
+"تطبيقات جاهزة: MacroDroid (com.arlosoft.macrodroid)  •  تضمين: Network Lost, "
+"Wi-Fi Off  •  استبعاد: Airplane Mode"
+
+#: lib/prefs/rulesPage.js:137
+msgid "Example 2: WhatsApp (Selected VIP contacts only)"
+msgstr "مثال 2: WhatsApp (جهات اتصال مهمة محددة فقط)"
+
+#: lib/prefs/rulesPage.js:138
+msgid ""
+"Quick App Preset: WhatsApp (com.whatsapp)  •  Search In: Title / Sender "
+"only  •  Include: Contact 1, Contact 2, Family Group"
+msgstr ""
+"تطبيقات جاهزة: WhatsApp (com.whatsapp)  •  البحث في: العنوان / المرسل فقط  "
+"•  تضمين: Contact 1, Contact 2, Family Group"
+
+#: lib/prefs/rulesPage.js:141
+msgid "Example 3: SMS from a specific sender (e.g. Carrier or Bank)"
+msgstr "مثال 3: رسائل SMS من مرسل محدد (مثل شركة الاتصالات أو البنك)"
+
+#: lib/prefs/rulesPage.js:142
+msgid ""
+"Quick App Preset: Google Messages (com.google.android.apps.messaging)  •  "
+"Search In: Title / Sender only  •  Include: CarrierName"
+msgstr ""
+"تطبيقات جاهزة: Google Messages (com.google.android.apps.messaging)  •  البحث "
+"في: العنوان / المرسل فقط  •  تضمين: CarrierName"
+
+#: lib/prefs/rulesPage.js:145
+msgid "How to find any other Android App ID"
+msgstr "كيفية معرفة معرّف أي تطبيق Android آخر"
+
+#: lib/prefs/rulesPage.js:146
+msgid ""
+"Easiest: receive one notification from the app while GSConnect is connected, "
+"then use \"Pick from Recent Phone Notifications\" inside Add Rule. Or copy "
+"the part after \"?id=\" in its Google Play Store link."
+msgstr ""
+"الأسهل: استقبل إشعارًا واحدًا من التطبيق أثناء اتصال GSConnect، ثم استخدم "
+"\"الاختيار من إشعارات الهاتف الأخيرة\" داخل إضافة قاعدة. أو انسخ الجزء الذي "
+"يلي \"?id=\" في رابط التطبيق على متجر Google Play."
+
+#: lib/prefs/rulesPage.js:149
+msgid "Tip for MacroDroid and automation apps"
+msgstr "نصيحة لتطبيق MacroDroid وتطبيقات الأتمتة"
+
+#: lib/prefs/rulesPage.js:150
+msgid ""
+"KDE Connect on Android ignores ongoing (non-clearable) notifications. Make "
+"sure \"Prevent notification from being cleared\" is unchecked in your "
+"Display Notification action, and enable the app in KDE Connect Notification "
+"Sync."
+msgstr ""
+"يتجاهل KDE Connect على Android الإشعارات المستمرة (غير القابلة للمسح). تأكد "
+"من إلغاء تحديد \"Prevent notification from being cleared\" في إجراء Display "
+"Notification، وفعّل التطبيق في Notification Sync داخل KDE Connect."
+
+#: lib/prefs/rulesPage.js:167
+msgid "Phone App Rules"
+msgstr "قواعد تطبيقات الهاتف"
+
+#: lib/prefs/rulesPage.js:168
+msgid ""
+"Each rule can display either a Pinned Floating Banner or a Full Overlay "
+"Window."
+msgstr "يمكن لكل قاعدة أن تعرض شريطًا عائمًا مثبّتًا أو نافذة كاملة."
+
+#: lib/prefs/rulesPage.js:170
+msgid "Add Rule"
+msgstr "إضافة قاعدة"
+
+#: lib/prefs/rulesPage.js:184
+msgid "Running live rule test…"
+msgstr "جارٍ تجربة القاعدة…"
+
+#: lib/prefs/rulesPage.js:209
+msgid "No phone alert rules yet"
+msgstr "لا توجد قواعد تنبيه بعد"
+
+#: lib/prefs/rulesPage.js:210
+msgid ""
+"Click \"Add Rule\" to create a rule for MacroDroid, WhatsApp, SMS, or any "
+"Android app"
+msgstr ""
+"انقر على \"إضافة قاعدة\" لإنشاء قاعدة لـ MacroDroid أو WhatsApp أو SMS أو أي "
+"تطبيق Android"
+
+#: lib/prefs/rulesPage.js:229
+msgid "Unnamed Rule"
+msgstr "قاعدة بلا اسم"
+
+#: lib/prefs/rulesPage.js:242
+msgid "Test this rule now"
+msgstr "تجربة هذه القاعدة الآن"
+
+#: lib/prefs/rulesPage.js:248
+#, javascript-format
+msgid "Testing \"%s\"…"
+msgstr "جارٍ تجربة \"%s\"…"
+
+#: lib/prefs/rulesPage.js:248
+msgid "Rule"
+msgstr "قاعدة"
+
+#: lib/prefs/rulesPage.js:253
+msgid "Edit rule"
+msgstr "تعديل القاعدة"
+
+#: lib/prefs/rulesPage.js:271
+msgid "Delete rule"
+msgstr "حذف القاعدة"
+
+#: lib/prefs/rulesPage.js:292
+msgid "Incomplete: set App ID or Include Keywords"
+msgstr "غير مكتملة: حدد معرّف التطبيق أو كلمات التضمين"
+
+#: lib/prefs/rulesPage.js:298
+msgid "Include"
+msgstr "تضمين"
+
+#: lib/prefs/rulesPage.js:300
+msgid "Exclude"
+msgstr "استبعاد"
+
+#: lib/prefs/rulesPage.js:303
+#, javascript-format
+msgid "Volume: %s%%"
+msgstr "مستوى الصوت: %s%%"
+
+#: lib/prefs/rulesPage.js:305
+msgid "Bypasses Quiet Hours"
+msgstr "تتجاوز ساعات الهدوء"
+
+#: lib/prefs/shortcutRow.js:31
+msgid "Remove shortcut"
+msgstr "إزالة الاختصار"
+
+#: lib/prefs/shortcutRow.js:38
+msgid "Set…"
+msgstr "تعيين…"
+
+#: lib/prefs/shortcutRow.js:84
+msgid "Press a Shortcut"
+msgstr "اضغط الاختصار"
+
+#: lib/prefs/shortcutRow.js:85
+msgid ""
+"Use a function key, or a combination with Ctrl, Alt or Super. Press Esc to "
+"cancel."
+msgstr ""
+"استخدم مفتاح وظيفة، أو تركيبة مع Ctrl أو Alt أو Super. اضغط Esc للإلغاء."
+
+#: lib/prefs/shortcutRow.js:114
+msgid "This key needs Ctrl, Alt or Super"
+msgstr "يحتاج هذا المفتاح إلى Ctrl أو Alt أو Super"
+
+#: lib/prefs/themePreviewCard.js:84
+msgid "Incoming call on My Phone"
+msgstr "مكالمة واردة على هاتفي"
+
+#: lib/prefs/themePreviewCard.js:92
+msgid "Ringing • 00:12"
+msgstr "يرن • 00:12"
+
+#: lib/prefs/themePreviewCard.js:107
+msgid "Mute Ring"
+msgstr "كتم الرنين"

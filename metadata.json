@@ -1,10 +1,11 @@
 {
   "uuid": "gsconnect-call-overlay@mostafa-tarek-00.github.io",
   "name": "GSConnect Call Alerts",
-  "description": "Displays a Wayland-native, non-blocking incoming-call Overlay Window or Pinned Floating Banner above all apps when any Android phone connected through GSConnect rings. Includes safe dynamic PipeWire/PulseAudio laptop ringtone routing (laptop speakers, 3.5mm, Bluetooth, USB) with full audio restoration, Quiet Hours scheduling, multi-monitor support, customizable themes/wallpapers, custom alert rules with per-rule volume (MacroDroid, WhatsApp, SMS), and opt-in local call & message history.\n\nRequires the GSConnect extension and pactl + pw-play (or paplay).",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "description": "Displays a Wayland-native, non-blocking incoming-call Overlay Window or Pinned Floating Banner above all apps when any Android phone connected through GSConnect rings. Includes safe dynamic PipeWire/PulseAudio laptop ringtone routing (laptop speakers, 3.5mm, Bluetooth, USB) with full audio restoration, per-day Quiet Hours, Do Not Disturb support, multi-monitor support, customizable themes/wallpapers, custom alert rules with per-rule volume (MacroDroid, WhatsApp, SMS), and opt-in local call & message history. While the screen is locked an incoming call can still ring, but nothing is displayed.\n\nRequires the GSConnect extension and pactl + pw-play (or paplay).",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
   "settings-schema": "org.gnome.shell.extensions.gsconnect-call-overlay",
   "gettext-domain": "gsconnect-call-overlay",
-  "version-name": "1.2.0",
+  "version-name": "1.3.0",
   "url": "https://github.com/Mostafa-Tarek-00/gsconnect-call-alerts"
 }

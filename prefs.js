@@ -19,7 +19,7 @@ import {Disposables} from './lib/utils/disposables.js';
 import {setTranslator} from './lib/utils/i18n.js';
 
 /**
- * GTK 4 / Libadwaita preferences entry point (GNOME 45+ ESModules).
+ * GTK 4 / Libadwaita preferences entry point (ES modules).
  */
 export default class GSConnectCallOverlayPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
@@ -36,7 +36,7 @@ export default class GSConnectCallOverlayPreferences extends ExtensionPreference
 
         window.set_default_size(680, 720);
         const pages = {
-            [PrefsPageId.GENERAL]: buildGeneralPage({settingsStore, disposables}),
+            [PrefsPageId.GENERAL]: buildGeneralPage({window, settingsStore, disposables}),
             [PrefsPageId.APPEARANCE]: buildAppearancePage({window, settingsStore, disposables, cancellable}),
             [PrefsPageId.AUDIO]: buildAudioPage({
                 window,

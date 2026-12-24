@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -12,13 +15,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install GJS, GLib schema compiler, and Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install GJS, GLib schema compiler, and gettext
         run: |
           sudo apt-get update
-          sudo apt-get install -y gjs libglib2.0-bin nodejs
+          sudo apt-get install -y gjs libglib2.0-bin gettext
 
       - name: Run static checks & EGO boundary checks
         run: make check
+
+      - name: Run ESLint
+        run: make lint
 
       - name: Run GJS unit test suite
         run: make test

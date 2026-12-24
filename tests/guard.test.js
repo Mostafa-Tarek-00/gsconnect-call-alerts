@@ -127,3 +127,48 @@ test('SinkStateGuard does not dirty state when overrideMute is off and no port c
     assertEqual(guard.isDirty, false);
     assertEqual(pactl.calls.length, 0);
 });
+
+const SPEAKER_ROUTE = {kind: RouteKind.SPEAKER, sinkName: 'internal', portName: null};
+
+function createSpeaker(state) {
+    const pactl = new FakePactlClient([{name: 'internal', activePort: 'speaker', portState: {speaker: state}}]);
+    const stateNow = () => pactl.sinks.get('internal').portState.get('speaker');
+    return {pactl, stateNow};
+}
+
+test('SinkStateGuard notices a disconnected output and still restores the others', async () => {
+    const {pactl, stateNow} = createSpeaker({volume: 65, muted: false});
+    pactl.sinks.set('bt', {name: 'bt', activePort: '', portState: new Map([['', {volume: 45, muted: false}]])});
+    const headset = {kind: RouteKind.EXTERNAL, sinkName: 'bt', portName: null};
+    const guard = new SinkStateGuard(pactl);
+    assert(await guard.apply(headset, 50));
+    assert(await guard.apply(SPEAKER_ROUTE, 25));
+
+    pactl.sinks.delete('bt');
+    assertEqual(await guard.apply(headset, 50), false);
+    assertEqual(await guard.apply(headset, null), false);
+    await guard.restore();
+    assertEqual(stateNow().volume, 65);
+    assertEqual(guard.isDirty, false);
+});
+
+test('SinkStateGuard corrects the volume after GSConnect lowered it', async () => {
+    const {pactl, stateNow} = createSpeaker({volume: 65, muted: false});
+    const guard = new SinkStateGuard(pactl);
+    await guard.apply(SPEAKER_ROUTE, 25);
+    stateNow().volume = 15;
+    await guard.reassert();
+    assertEqual(stateNow().volume, 25);
+    await guard.restore();
+    assertEqual(stateNow().volume, 65);
+});
+
+test('SinkStateGuard keeps a mute that GSConnect applied when the call was answered', async () => {
+    const {pactl, stateNow} = createSpeaker({volume: 65, muted: false});
+    const guard = new SinkStateGuard(pactl);
+    await guard.apply(SPEAKER_ROUTE, 25);
+    stateNow().muted = true;
+    await guard.restore();
+    assertEqual(stateNow().muted, true);
+    assertEqual(stateNow().volume, 65);
+});

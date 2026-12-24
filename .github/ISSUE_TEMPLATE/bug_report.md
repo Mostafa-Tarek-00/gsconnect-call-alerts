@@ -23,5 +23,5 @@ Describe the issue clearly.
 ## Logs (Please redact any personal names or phone numbers)
 ```text
 # Output of:
-# journalctl --user -b -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Overlay|gsconnect-call-overlay"
+# journalctl --user -b -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Alerts|gsconnect-call-overlay"
 ```

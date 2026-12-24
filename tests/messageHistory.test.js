@@ -1,6 +1,3 @@
-import Gio from 'gi://Gio';
-import GLib from 'gi://GLib';
-
 import {MessageHistoryMode} from '../lib/constants.js';
 import {
     appendMessageEntry,
@@ -15,6 +12,7 @@ import {
     shouldRecordMessage,
 } from '../lib/helpers/messageHistory.js';
 import {MessageHistoryStore} from '../lib/services/messageHistoryStore.js';
+import {withTempDir} from './fakes.js';
 import {assert, assertDeepEqual, assertEqual, test} from './harness.js';
 
 test('shouldRecordMessage enforces disabled, matched_rules, selected_apps, and all_phone modes', () => {
@@ -99,15 +97,9 @@ test('messageHistory retention, filter, stats, JSON round-trip and RFC 4180 CSV 
     assertEqual(remaining[0].id, 'm1');
 });
 
-test('MessageHistoryStore persists, trims with changed flag, and clears asynchronously on disk', async () => {
-    const tmpDir = GLib.build_filenamev([
-        GLib.get_tmp_dir(),
-        `gco-msg-history-test-${Date.now()}-${Math.floor(Math.random() * 1e5)}`,
-    ]);
-    const filePath = GLib.build_filenamev([tmpDir, 'message-history.json']);
-    const store = new MessageHistoryStore({filePath});
-
-    try {
+test('MessageHistoryStore persists, trims with changed flag, and clears asynchronously on disk', () =>
+    withTempDir(async directory => {
+        const store = new MessageHistoryStore({filePath: `${directory}/message-history.json`, writeDelayMs: 0});
         assertEqual((await store.load()).length, 0);
 
         for (let i = 1; i <= 12; i++) {
@@ -131,12 +123,4 @@ test('MessageHistoryStore persists, trims with changed flag, and clears asynchro
 
         await store.clear();
         assertEqual((await store.load()).length, 0);
-    } finally {
-        try {
-            Gio.File.new_for_path(filePath).delete(null);
-            Gio.File.new_for_path(tmpDir).delete(null);
-        } catch {
-            // Cleanup best-effort.
-        }
-    }
-});
+    }));

@@ -30,6 +30,13 @@ fi
 echo "Compiling GSettings schemas..."
 "$GLIB_COMPILE_SCHEMAS" --strict "$ROOT_DIR/schemas"
 
+if command -v msgfmt >/dev/null; then
+    echo "Compiling translations..."
+    bash "$ROOT_DIR/scripts/translations.sh" compile
+else
+    echo "gettext not found: the extension will be in English only."
+fi
+
 mkdir -p "$EXT_DIR"
 if [[ -L "$TARGET" ]]; then
     rm "$TARGET"
@@ -45,4 +52,4 @@ echo "Next steps:"
 echo "  1. On Wayland, log out and log back in so GNOME Shell discovers the new extension."
 echo "  2. Enable it:  gnome-extensions enable $UUID"
 echo "  3. Open prefs: gnome-extensions prefs $UUID"
-echo "  4. Logs:       journalctl -f -o cat /usr/bin/gnome-shell | grep -iE 'GSConnect Call Overlay|$UUID'"
+echo "  4. Logs:       journalctl -f -o cat /usr/bin/gnome-shell | grep -iE 'GSConnect Call Alerts|$UUID'"

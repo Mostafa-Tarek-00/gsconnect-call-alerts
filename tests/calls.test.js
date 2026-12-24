@@ -128,7 +128,7 @@ test('parseManagedDevices parses GSConnect GetManagedObjects variant', () => {
         '/org/gnome/Shell/Extensions/GSConnect/Device/abc12345': {
             [GSConnect.DEVICE_INTERFACE]: {
                 Id: new GLib.Variant('s', 'abc12345'),
-                Name: new GLib.Variant('s', 'Pixel 9'),
+                Name: new GLib.Variant('s', 'My Phone'),
                 Connected: new GLib.Variant('b', true),
                 Paired: new GLib.Variant('b', true),
                 Type: new GLib.Variant('s', 'phone'),
@@ -139,6 +139,6 @@ test('parseManagedDevices parses GSConnect GetManagedObjects variant', () => {
     const devices = parseManagedDevices(reply);
     assertEqual(devices.length, 1);
     assertEqual(devices[0].id, 'abc12345');
-    assertEqual(devices[0].name, 'Pixel 9');
+    assertEqual(devices[0].name, 'My Phone');
     assertEqual(devices[0].connected, true);
 });

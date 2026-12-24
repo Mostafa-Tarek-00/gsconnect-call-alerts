@@ -1,3 +1,5 @@
+import GLib from 'gi://GLib';
+
 import {
     AlertDisplayStyle,
     AlertMatchField,
@@ -8,19 +10,22 @@ import {
     exportRulesBundle,
     importRulesBundle,
     parseKeywordList,
+    parseRulesJson,
 } from '../lib/helpers/alertRule.js';
 import {
-    parseRecentNotifications,
-    recordRecentNotification,
-    serializeRecentNotifications,
+    parseRecentApps,
+    recordRecentApp,
+    serializeRecentApps,
 } from '../lib/helpers/notificationHistory.js';
 import {
     extractAndroidPackage,
     findMatchingRule,
     hasRuleFilter,
+    isNewEvent,
     matchesAlertRule,
     normalizePhoneNotification,
 } from '../lib/helpers/ruleMatcher.js';
+import {containsKeyword} from '../lib/helpers/textMatcher.js';
 import {assert, assertDeepEqual, assertEqual, test} from './harness.js';
 
 const FAKE_DEV = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6';
@@ -151,17 +156,62 @@ test('ruleMatcher handles MacroDroid network/Wi-Fi inclusion and Airplane Mode e
     }), null);
 });
 
-test('notificationHistory deduplicates and caps recent phone notifications cleanly', () => {
-    let list = [];
-    list = recordRecentNotification(list, {appId: 'com.whatsapp', title: 'Contact 1', body: 'hi', seenAt: 1}, 3);
-    list = recordRecentNotification(list, {appId: 'com.arlosoft.macrodroid', title: 'Alert', body: 'test', seenAt: 2}, 3);
-    list = recordRecentNotification(list, {appId: 'com.whatsapp', title: 'Contact 1', body: 'hi2', seenAt: 3}, 3);
+test('recent apps are deduplicated, capped and never contain message text', () => {
+    const whatsapp = {appId: 'com.whatsapp', appName: 'WhatsApp', title: 'Contact 1', body: 'secret'};
+    const macrodroid = {appId: 'com.arlosoft.macrodroid', appName: 'MacroDroid', title: 'Alert', body: 'secret'};
+    const telegram = {appId: 'org.telegram.messenger', appName: 'Telegram', title: 'News', body: 'secret'};
 
-    assertEqual(list.length, 2);
-    assertEqual(list[0].body, 'hi2');
+    let list = recordRecentApp(recordRecentApp([], whatsapp, 2), macrodroid, 2);
+    assert(recordRecentApp(list, {...whatsapp, body: 'another'}, 2) === list,
+        'a known app must not cause another settings write');
 
-    const roundTripped = parseRecentNotifications(serializeRecentNotifications(list));
-    assertEqual(roundTripped.length, 2);
+    list = recordRecentApp(list, telegram, 2);
+    assertDeepEqual(list.map(app => app.appId), ['org.telegram.messenger', 'com.arlosoft.macrodroid']);
+    assertEqual(serializeRecentApps(list).includes('secret'), false);
+
+    // The cache of version 1.2 and older still has the text in it.
+    const legacy = JSON.stringify([
+        {appId: 'com.whatsapp', appName: 'WhatsApp', title: 'Contact 1', body: 'secret', seenAt: 1},
+        {appId: 'com.whatsapp', appName: 'WhatsApp', title: 'Contact 2', body: 'secret', seenAt: 2},
+    ]);
+    assertDeepEqual(parseRecentApps(legacy), [{appId: 'com.whatsapp', appName: 'WhatsApp'}]);
+    assertDeepEqual(parseRecentApps('{damaged'), []);
+});
+
+test('normalizePhoneNotification keeps SMS and missed calls as GSConnect sends them', () => {
+    const sms = normalizePhoneNotification({
+        packageName: 'com.samsung.android.messaging',
+        title: 'Contact 1',
+        body: 'Hello: how are you?',
+    });
+    assertEqual(sms.title, 'Contact 1');
+    assertEqual(sms.body, 'Hello: how are you?');
+
+    const missedCall = normalizePhoneNotification({
+        packageName: 'com.android.server.telecom',
+        notificationId: `${FAKE_DEV}|0|com.android.server.telecom|1|MissedCall|1000`,
+        title: 'Contact 1',
+        body: 'Missed call: 10:15',
+    });
+    assertEqual(missedCall.appName, 'Missed call');
+    assertEqual(missedCall.title, 'Contact 1');
+    assertEqual(missedCall.body, 'Missed call: 10:15');
+});
+
+test('isNewEvent repeats an unchanged alert only for automation apps or rules that ask for it', () => {
+    const repeat = {appId: 'com.arlosoft.macrodroid', isRepeat: true};
+    const macrodroid = createAlertRule({id: 'a', appId: 'com.arlosoft.macrodroid'});
+    const whatsapp = createAlertRule({id: 'b', appId: 'com.whatsapp'});
+
+    assertEqual(macrodroid.alertOnRepeat, true);
+    assertEqual(whatsapp.alertOnRepeat, false);
+    assertEqual(isNewEvent(repeat, macrodroid), true);
+    assertEqual(isNewEvent({appId: 'com.whatsapp', isRepeat: true}, whatsapp), false);
+    assertEqual(isNewEvent({appId: 'com.whatsapp', isRepeat: true}, {...whatsapp, alertOnRepeat: true}), true);
+    assertEqual(isNewEvent({appId: 'com.whatsapp', isRepeat: false}, whatsapp), true);
+
+    const switchedOff = createAlertRule({...macrodroid, alertOnRepeat: false});
+    assertEqual(importRulesBundle(exportRulesBundle([switchedOff]))[0].alertOnRepeat, false);
 });
 
 test('ruleMatcher rejects empty wildcard rules with neither appId nor includeKeywords', () => {
@@ -207,4 +257,85 @@ test('createAlertRule and export/import preserve per-rule volumePercent and over
     assertEqual(imported[0].overrideQuietHours, true);
     assertEqual(imported[1].volumePercent, null);
     assertEqual(imported[1].overrideQuietHours, false);
+});
+
+test('containsKeyword finds whole words in Latin and Arabic text', () => {
+    const cases = [
+        ['Ali: hello', 'ali', true],
+        ['Khalid', 'Ali', false],
+        ['Signal', 'sign', false],
+        ['José called', 'jose', true],
+        ['\u200fSara\u200f', 'Sara', true],
+        ['C++ meeting', 'C++', true],
+        ['السلام عليكم', 'علي', false],
+        ['علي محمد', 'علي', true],
+        ['احمد', 'أحمد', true],
+        ['أَحْمَد', 'احمد', true],
+        ['مصطفي', 'مصطفى', true],
+        ['الشبكة مقطوعة', 'شبكه', true],
+        ['وبالشبكة عطل', 'شبكة', true],
+        ['معالي الوزير', 'علي', false],
+        ['رقم ٠١٠', '010', true],
+        ['有电话来了', '电话', true],
+    ];
+    for (const [text, keyword, expected] of cases)
+        assertEqual(containsKeyword(text, keyword), expected, `"${keyword}" in "${text}"`);
+
+    assertEqual(containsKeyword('Khalid', 'Ali', {wholeWords: false}), true);
+    assertEqual(containsKeyword('anything', ' '), false);
+});
+
+test('rules saved by an older version keep finding parts of words', () => {
+    const stored = {id: 'r1', appId: 'com.example', includeKeywords: ['disconnect']};
+    const notification = {appId: 'com.example', title: 'Phone', body: 'Disconnected'};
+    assertEqual(createAlertRule(stored).wholeWords, true);
+
+    for (const [old] of [parseRulesJson(JSON.stringify([stored])), importRulesBundle(JSON.stringify([stored]))]) {
+        assertEqual(old.wholeWords, false);
+        assertEqual(matchesAlertRule(old, notification), true);
+        assertEqual(parseRulesJson(JSON.stringify([{...old, wholeWords: true}]))[0].wholeWords, true);
+    }
+});
+
+test('ruleMatcher tells apps with similar package names apart', () => {
+    const matches = (appId, notification) => matchesAlertRule(createAlertRule({appId}), notification);
+    const whatsapp = {appId: 'com.whatsapp', appName: 'WhatsApp'};
+    const business = {appId: 'com.whatsapp.w4b', appName: 'WhatsApp Business'};
+    assertDeepEqual([matches('com.whatsapp', whatsapp), matches('com.whatsapp', business)], [true, false]);
+    assertDeepEqual([matches('com.whatsapp.w4b', whatsapp), matches('com.whatsapp.w4b', business)], [false, true]);
+    assertEqual(matches('arlosoft.macrodroid', {appId: 'com.arlosoft.macrodroid'}), true);
+    assertEqual(matches('whatsapp', business), true, 'a plain name is not that strict');
+});
+
+test('normalizePhoneNotification takes titles containing ": " from the reply action', () => {
+    const reply = new GLib.Variant('(ssa{ss})', ['uuid', '', {
+        appName: 'WhatsApp',
+        title: 'Work: Team A',
+        text: 'Contact 1: Hello',
+    }]);
+    const notification = {
+        packageName: 'com.whatsapp',
+        title: 'WhatsApp',
+        body: 'Work: Team A: Contact 1: Hello',
+    };
+    const serialized = new GLib.Variant('a{sv}', {
+        'default-action-target': new GLib.Variant('(ssbv)', [FAKE_DEV, 'replyNotification', true, reply]),
+    });
+    const exact = normalizePhoneNotification({...notification, serialized});
+    assertDeepEqual([exact.appName, exact.title, exact.body], ['WhatsApp', 'Work: Team A', 'Contact 1: Hello']);
+
+    const otherAction = new GLib.Variant('a{sv}', {
+        'default-action-target': new GLib.Variant('(ssbv)', [FAKE_DEV, 'replySms', true, new GLib.Variant('s', 'x')]),
+    });
+    const guessed = normalizePhoneNotification({...notification, serialized: otherAction});
+    assertEqual(guessed.title, 'Work');
+
+    // Even then a rule for the whole title still finds it.
+    const rule = createAlertRule({
+        appId: 'com.whatsapp',
+        matchField: AlertMatchField.TITLE,
+        includeKeywords: ['Work: Team A'],
+    });
+    assertEqual(matchesAlertRule(rule, {appId: 'com.whatsapp', ...guessed}), true);
+    assertEqual(matchesAlertRule(rule, {appId: 'com.whatsapp', title: 'Work', body: 'Team B: Hello'}), false);
 });

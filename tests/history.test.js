@@ -1,4 +1,3 @@
-import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import {CallDirection, CallOutcome, CallSource} from '../lib/constants.js';
@@ -16,7 +15,8 @@ import {
 import {parseTalkingNotification} from '../lib/helpers/callNotificationParser.js';
 import {createCallRecord} from '../lib/helpers/callRecord.js';
 import {CallHistoryStore} from '../lib/services/callHistoryStore.js';
-import {assert, assertEqual, test} from './harness.js';
+import {withTempDir} from './fakes.js';
+import {assert, assertDeepEqual, assertEqual, test} from './harness.js';
 
 function createFakeSettings({
     enabled = true,
@@ -121,7 +121,7 @@ test('callHistory filter, stats, JSON round-trip and CSV export handle Arabic & 
     const entries = [
         {
             id: 'a1',
-            deviceName: 'Pixel 9',
+            deviceName: 'My Phone',
             caller: 'أليكس, "VIP"',
             details: 'Mobile',
             direction: CallDirection.INCOMING,
@@ -135,7 +135,7 @@ test('callHistory filter, stats, JSON round-trip and CSV export handle Arabic & 
         },
         {
             id: 'm1',
-            deviceName: 'Pixel 9',
+            deviceName: 'My Phone',
             caller: 'Jordan Lee',
             details: 'Work',
             direction: CallDirection.INCOMING,
@@ -149,7 +149,7 @@ test('callHistory filter, stats, JSON round-trip and CSV export handle Arabic & 
         },
         {
             id: 'o1',
-            deviceName: 'Pixel 9',
+            deviceName: 'My Phone',
             caller: 'Sam Chen',
             details: 'Ongoing call',
             direction: CallDirection.OUTGOING,
@@ -200,7 +200,7 @@ test('CallHistoryRecorder merges ringing->talking handoff into one ANSWERED entr
         id: 'dev_01|ringing|Alex Rivera',
         source: CallSource.GSCONNECT,
         deviceId: 'dev_01',
-        deviceName: 'Pixel 9',
+        deviceName: 'My Phone',
         caller: 'Alex Rivera',
         details: 'Incoming call',
         startedAtMs: clock,
@@ -230,7 +230,7 @@ test('CallHistoryRecorder merges ringing->talking handoff into one ANSWERED entr
     assertEqual(store.entries[0].direction, CallDirection.INCOMING);
     assertEqual(store.entries[0].ringDurationSec, 14);
     assertEqual(store.entries[0].talkDurationSec, 95);
-    assertEqual(store.entries[0].deviceName, 'Pixel 9');
+    assertEqual(store.entries[0].deviceName, 'My Phone');
     recorder.destroy();
 });
 
@@ -301,40 +301,25 @@ test('CallHistoryRecorder logs MISSED with ring duration and ignores Test/Previe
     recorder.destroy();
 });
 
-test('CallHistoryStore persists, removes, trims, and clears async on disk', async () => {
-    const tmpPath = GLib.build_filenamev([
-        GLib.get_tmp_dir(),
-        `gco-history-test-${Date.now()}`,
-        'call-history.json',
-    ]);
-    const store = new CallHistoryStore({filePath: tmpPath});
+test('CallHistoryStore persists, removes, trims, and clears async on disk', () => withTempDir(async directory => {
+    const store = new CallHistoryStore({filePath: `${directory}/data/call-history.json`, writeDelayMs: 0});
 
-    try {
-        assertEqual((await store.load()).length, 0);
-        await store.append({id: 'h1', caller: 'One', outcome: CallOutcome.ANSWERED, ringDurationSec: 5, talkDurationSec: 30});
-        await store.append({id: 'h2', caller: 'Two', outcome: CallOutcome.MISSED, ringDurationSec: 12, talkDurationSec: 0});
-        const loaded = await store.load();
-        assertEqual(loaded.length, 2);
-        assertEqual(loaded[0].id, 'h2');
+    assertEqual((await store.load()).length, 0);
+    await store.append({id: 'h1', caller: 'One', outcome: CallOutcome.ANSWERED, ringDurationSec: 5, talkDurationSec: 30});
+    await store.append({id: 'h2', caller: 'Two', outcome: CallOutcome.MISSED, ringDurationSec: 12, talkDurationSec: 0});
+    const loaded = await store.load();
+    assertEqual(loaded.length, 2);
+    assertEqual(loaded[0].id, 'h2');
 
-        await store.remove('h2');
-        assertEqual((await store.load()).length, 1);
+    await store.remove('h2');
+    assertEqual((await store.load()).length, 1);
 
-        const noTrim = await store.enforceRetention({unlimited: false, limit: 10});
-        assertEqual(noTrim.changed, false);
+    const noTrim = await store.enforceRetention({unlimited: false, limit: 10});
+    assertEqual(noTrim.changed, false);
 
-        await store.clear();
-        assertEqual((await store.load()).length, 0);
-    } finally {
-        const file = Gio.File.new_for_path(tmpPath);
-        try {
-            file.delete(null);
-            file.get_parent()?.delete(null);
-        } catch {
-            // Cleanup best-effort.
-        }
-    }
-});
+    await store.clear();
+    assertEqual((await store.load()).length, 0);
+}));
 
 test('CallHistoryRecorder flushes earlier missed ring if same caller calls again inside grace window', async () => {
     let clock = 1_700_000_200_000;
@@ -393,4 +378,93 @@ test('CallHistoryRecorder flushes earlier missed ring if same caller calls again
     assertEqual(store.entries[1].ringDurationSec, 10);
     assertEqual(store.entries[1].talkDurationSec, 0);
     recorder.destroy();
+});
+
+function answeredCallSetup(options = {}) {
+    const clock = {ms: 1_700_000_000_000};
+    const store = createMemoryStore();
+    const createRecorder = previousSessions => new CallHistoryRecorder({
+        settings: createFakeSettings(options),
+        store,
+        now: () => clock.ms,
+        previousSessions,
+    });
+    const call = createCallRecord({
+        id: 'dev_01|ringing|Alex Rivera',
+        source: CallSource.GSCONNECT,
+        deviceId: 'dev_01',
+        caller: 'Alex Rivera',
+        startedAtMs: clock.ms,
+    });
+    const talking = {id: 'dev_01|talking|Alex Rivera', deviceId: 'dev_01', caller: 'Alex Rivera'};
+    return {clock, store, createRecorder, call, talking};
+}
+
+test('CallHistoryRecorder saves an open call when the extension is disabled', () => {
+    const {clock, store, createRecorder, call} = answeredCallSetup();
+    const recorder = createRecorder();
+    recorder.handleRingingStarted(call);
+    clock.ms += 8_000;
+    recorder.destroy();
+    assertEqual(store.entries.length, 1);
+    assertEqual(store.entries[0].outcome, CallOutcome.MISSED);
+    assertEqual(store.entries[0].ringDurationSec, 8);
+});
+
+test('CallHistoryRecorder keeps one entry for a call that continues after a pause', () => {
+    const {clock, store, createRecorder, call, talking} = answeredCallSetup();
+    const first = createRecorder();
+    first.handleRingingStarted(call);
+    clock.ms += 8_000;
+    const sessions = first.destroy();
+
+    // The call was answered while the extension was paused.
+    clock.ms += 1_000;
+    const second = createRecorder(sessions);
+    second.handleTalkingStarted({...talking, startedAtMs: clock.ms});
+    second.finishResume();
+    clock.ms += 30_000;
+    const talkingSessions = second.destroy();
+    assertEqual(store.entries.length, 1);
+    assertEqual(store.entries[0].outcome, CallOutcome.ANSWERED);
+
+    const third = createRecorder(talkingSessions);
+    third.handleTalkingStarted({...talking, startedAtMs: clock.ms});
+    third.finishResume();
+    clock.ms += 60_000;
+    third.handleTalkingEnded(talking.id);
+    assertEqual(store.entries.length, 1);
+    assertEqual(store.entries[0].ringDurationSec, 9);
+    assertEqual(store.entries[0].talkDurationSec, 90);
+    third.destroy();
+});
+
+test('CallHistoryRecorder closes calls that ended during a pause', () => {
+    const {clock, store, createRecorder, call} = answeredCallSetup();
+    const first = createRecorder();
+    first.handleRingingStarted(call);
+    clock.ms += 5_000;
+    const sessions = first.destroy();
+
+    clock.ms += 600_000;
+    const second = createRecorder(sessions);
+    second.finishResume();
+    assertEqual(store.entries.length, 1);
+    assertEqual(store.entries[0].ringDurationSec, 5, 'the pause does not count as ringing');
+    second.destroy();
+});
+
+test('CSV export neutralises formulas but keeps phone numbers', () => {
+    const base = {outcome: CallOutcome.MISSED, startedAtMs: 1_700_000_000_000};
+    const csv = exportHistoryCsv(parseHistoryFile(serializeHistoryFile([
+        {...base, id: 'c1', caller: '=HYPERLINK("http://example.com")'},
+        {...base, id: 'c2', caller: '@SUM(A1)'},
+        {...base, id: 'c3', caller: '+20 100 000 0000'},
+    ])));
+    const callers = csv.split('\r\n').slice(1).filter(Boolean).map(line => line.split(',')[1]);
+    assertDeepEqual(callers.sort(), [
+        '"\'=HYPERLINK(""http://example.com"")"',
+        "'@SUM(A1)",
+        '+20 100 000 0000',
+    ].sort());
 });

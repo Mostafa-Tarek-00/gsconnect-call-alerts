@@ -21,6 +21,13 @@ for key in ('uuid', 'name', 'description', 'shell-version', 'settings-schema'):
 print('  UUID:', meta['uuid'], 'Shell versions:', ', '.join(meta['shell-version']))
 "
 
+echo "==> Checking translations..."
+if command -v xgettext >/dev/null && command -v msgfmt >/dev/null; then
+    bash "$ROOT_DIR/scripts/translations.sh" check
+else
+    echo "  Warning: gettext not found; skipping the translation check."
+fi
+
 echo "==> Checking ESM syntax on all JavaScript files..."
 NODE_BIN="$(command -v node || true)"
 if [[ -n "$NODE_BIN" ]]; then
@@ -28,7 +35,7 @@ if [[ -n "$NODE_BIN" ]]; then
     while IFS= read -r -d '' file; do
         "$NODE_BIN" --input-type=module --check < "$file"
         JS_COUNT=$((JS_COUNT + 1))
-    done < <(find "$ROOT_DIR" -maxdepth 5 -name '*.js' -not -path '*/.*' -print0 | sort -z)
+    done < <(find "$ROOT_DIR" -name '*.js' -not -path '*/.*' -not -path '*/node_modules/*' -print0 | sort -z)
     echo "  Parsed $JS_COUNT JavaScript files cleanly."
 else
     echo "  Warning: node not found; skipping standalone ESM syntax check."
@@ -65,10 +72,40 @@ if grep -rn "affectsInputRegion" "$ROOT_DIR/extension.js" "$ROOT_DIR/lib" 2>/dev
     exit 1
 fi
 
+# 5b. No St.FocusManager.navigate_from_event(), which GNOME 51 removed.
+if grep -rn "navigate_from_event" lib extension.js; then
+    echo "FAIL: navigate_from_event was removed in GNOME 51; use Main.ctrlAltTabManager.addGroup()!" >&2
+    exit 1
+fi
+
 # 6. No hardcoded device names or personal paths in source code.
 if grep -rnE "HONOR|/home/" "$ROOT_DIR/extension.js" "$ROOT_DIR/prefs.js" "$ROOT_DIR/lib" "$ROOT_DIR/schemas" "$ROOT_DIR/stylesheet.css" 2>/dev/null; then
     echo "FAIL: Hardcoded device name or home path found in source!" >&2
     exit 1
 fi
 
-echo "All static checks passed."
+# 7. File access must not block the main loop.
+if grep -rnE "file_(get|set)_contents|load_contents\(|replace_contents\(" "$ROOT_DIR/extension.js" "$ROOT_DIR/prefs.js" "$ROOT_DIR/lib" 2>/dev/null; then
+    echo "FAIL: Synchronous file access detected; use lib/utils/gioAsync.js!" >&2
+    exit 1
+fi
+
+# 8. A row built directly parses its title as markup and warns on `&` or `<`.
+if grep -rnE "new Adw\.[A-Za-z]*Row\(" "$ROOT_DIR/prefs.js" "$ROOT_DIR/lib/prefs" 2>/dev/null; then
+    echo "FAIL: Build rows with createPlainRow() from lib/prefs/rowFactory.js!" >&2
+    exit 1
+fi
+
+# 9. The overlay must never grab the desktop.
+if grep -rnE "^[^/*]*pushModal" "$ROOT_DIR/extension.js" "$ROOT_DIR/lib" 2>/dev/null; then
+    echo "FAIL: Main.pushModal() locks the user out of the desktop!" >&2
+    exit 1
+fi
+
+# 10. GDBus runs message filters on its own thread, which crashes GJS.
+if grep -rnE "\.add_filter\(" "$ROOT_DIR/extension.js" "$ROOT_DIR/prefs.js" "$ROOT_DIR/lib" 2>/dev/null; then
+    echo "FAIL: Gio.DBusConnection.add_filter() crashes GJS!" >&2
+    exit 1
+fi
+
+echo "All static checks passed. Run 'make lint' as well: it finds undefined names."

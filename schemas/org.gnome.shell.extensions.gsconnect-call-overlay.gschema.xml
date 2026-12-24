@@ -74,6 +74,25 @@
       <description>Silence between two repetitions of the ringtone.</description>
     </key>
 
+    <key name="max-ring-seconds" type="i">
+      <range min="30" max="600"/>
+      <default>120</default>
+      <summary>Stop ringing after (seconds)</summary>
+      <description>Safety limit for a call whose end is never reported, for example because the phone lost its connection while ringing.</description>
+    </key>
+
+    <key name="ring-when-locked" type="b">
+      <default>true</default>
+      <summary>Ring while the screen is locked</summary>
+      <description>Play the ringtone and alert sounds while the screen is locked. Nothing is displayed on the lock screen; the overlay or banner appears after unlocking.</description>
+    </key>
+
+    <key name="respect-do-not-disturb" type="b">
+      <default>false</default>
+      <summary>Stay silent in Do Not Disturb</summary>
+      <description>Silence ringtones while Do Not Disturb is on in GNOME. The overlay or banner is still displayed. Rules that bypass Quiet Hours also bypass this.</description>
+    </key>
+
     <key name="call-display-style" type="s">
       <choices>
         <choice value="overlay"/>
@@ -111,6 +130,18 @@
       <default>true</default>
       <summary>Show "Mute phone + laptop"</summary>
       <description>Shows the button when the notification offers the muteCall action.</description>
+    </key>
+
+    <key name="shortcut-stop-ringing" type="as">
+      <default>['&lt;Super&gt;&lt;Alt&gt;c']</default>
+      <summary>Shortcut: close and stop ringing</summary>
+      <description>Global shortcut that closes the current call or alert and stops its sound. Registered only while a call or alert is active.</description>
+    </key>
+
+    <key name="shortcut-toggle-mute" type="as">
+      <default>['&lt;Super&gt;&lt;Alt&gt;m']</default>
+      <summary>Shortcut: mute or unmute the laptop ring</summary>
+      <description>Global shortcut that mutes or unmutes the laptop ringtone. Registered only while a call or alert is active.</description>
     </key>
 
     <key name="fdo-fallback-enabled" type="b">
@@ -181,13 +212,19 @@
     <key name="recent-notifications-cache" type="s">
       <default>"[]"</default>
       <summary>Internal: recent notifications cache</summary>
-      <description>Recent notification metadata kept for the Preferences "Pick from Recent" helper. Do not edit.</description>
+      <description>Names of apps that recently sent a notification, for the Preferences "Pick from Recent" helper. Never contains titles or message text. Do not edit.</description>
     </key>
 
     <key name="rule-test-request" type="s">
       <default>""</default>
       <summary>Internal: custom rule test trigger</summary>
       <description>Internal nonce written by Preferences to live-test a specific custom alert rule. Do not edit.</description>
+    </key>
+
+    <key name="sound-preview-request" type="s">
+      <default>""</default>
+      <summary>Internal: rule sound preview trigger</summary>
+      <description>Internal request written by Preferences to play the sound chosen in the rule editor once. Do not edit.</description>
     </key>
 
     <key name="pending-audio-restore" type="s">
@@ -211,7 +248,7 @@
     <key name="call-history-unlimited" type="b">
       <default>false</default>
       <summary>Keep unlimited call history</summary>
-      <description>When enabled, keeps every recorded call without pruning older entries.</description>
+      <description>When enabled, the configured limit is ignored. A safety limit of 20,000 entries still applies.</description>
     </key>
 
     <key name="call-history-limit" type="i">
@@ -243,6 +280,18 @@
       <default>"07:00"</default>
       <summary>Quiet Hours end time (HH:MM)</summary>
       <description>24-hour local end time for Quiet Hours (e.g. 07:00).</description>
+    </key>
+
+    <key name="quiet-hours-per-day" type="b">
+      <default>false</default>
+      <summary>Use different Quiet Hours for each day</summary>
+      <description>When enabled, quiet-hours-schedule is used instead of the single start and end time.</description>
+    </key>
+
+    <key name="quiet-hours-schedule" type="s">
+      <default>""</default>
+      <summary>Quiet Hours for each weekday (JSON)</summary>
+      <description>JSON array of seven objects (Sunday first) with enabled, start and end. An overnight range belongs to the day it starts on.</description>
     </key>
 
     <key name="quiet-hours-apply-alerts" type="b">
@@ -277,7 +326,7 @@
     <key name="message-history-unlimited" type="b">
       <default>false</default>
       <summary>Keep unlimited message history</summary>
-      <description>When enabled, keeps every recorded notification without pruning older entries.</description>
+      <description>When enabled, the configured limit is ignored. A safety limit of 20,000 entries still applies.</description>
     </key>
 
     <key name="message-history-limit" type="i">

@@ -1,6 +1,6 @@
-# Contributing to GSConnect Call Overlay
+# Contributing to GSConnect Call Alerts
 
-Thank you for your interest in **GSConnect Call Overlay**!
+Thank you for your interest in **GSConnect Call Alerts**!
 
 ## Current Contribution Status
 This repository is **public and open-source (GPL-3.0)** so anyone can inspect the code, install it, fork it, and verify how it handles notifications and audio safely.
@@ -13,12 +13,18 @@ If you find a bug on your GNOME version, Linux distribution, or hardware (includ
 - Linux distribution and GSConnect version
 - Relevant journal output (with personal names/numbers redacted):
   ```bash
-  journalctl --user -b -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Overlay|gsconnect-call-overlay"
+  journalctl --user -b -o cat /usr/bin/gnome-shell | grep -iE "GSConnect Call Alerts|gsconnect-call-overlay"
   ```
 
 ## Local Verification (for Forks)
 Before opening anything or publishing a fork, always run:
 ```bash
-make check   # strict GSettings schema, ESM syntax, architecture & EGO checks
-make test    # pure-logic unit test suite under plain gjs
+make check   # strict GSettings schema, translations, ESM syntax, architecture & EGO checks
+make lint    # ESLint: undefined names and similar mistakes
+make test    # unit test suite under plain gjs
+```
+
+After changing or adding a text, run `make update-translations` and complete the files in `po/`:
+```bash
+make update-translations
 ```
